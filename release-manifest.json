@@ -1,0 +1,215 @@
+{
+  "version": "1.0.0",
+  "files": [
+    {
+      "path": ".gitignore",
+      "bytes": 173,
+      "sha256": "86d1d5db7d624a9608c9ead7ebe5c68f039df807f8e27ebb682fd6c1e7129b31"
+    },
+    {
+      "path": ".streamlit/config.toml",
+      "bytes": 225,
+      "sha256": "0fb601c8eb3651c06befa20dee340be31dc03079f9a35b8ac982d6a98bd9a5d0"
+    },
+    {
+      "path": "README.md",
+      "bytes": 9574,
+      "sha256": "89d807007afeb3a7313564c5a3ac39148eb4f5a99f13b36435526a8928c76a43"
+    },
+    {
+      "path": "THIRD_PARTY.md",
+      "bytes": 1158,
+      "sha256": "42f21e01bdc4d343081edeaaabc1db822b3a7715ee449d56968fe6bed7528778"
+    },
+    {
+      "path": "VERIFICATION.md",
+      "bytes": 2521,
+      "sha256": "e981534597e50ca738e9a89619061a8bd154bbee719f376b95b8f4e7d7b6e8ce"
+    },
+    {
+      "path": "frontend/core.js",
+      "bytes": 25776,
+      "sha256": "06887f2c3fde55c7acfd8390e099b0a32a0f843721a38e3c1c8e3a58ac398a87"
+    },
+    {
+      "path": "frontend/main.js",
+      "bytes": 24471,
+      "sha256": "fa91c1a03a4f88fbe1ecafccf7ddb2a84a5a028b24a1fee2ac063c081d662d18"
+    },
+    {
+      "path": "frontend/study.bundle.js",
+      "bytes": 5913094,
+      "sha256": "fae6418b50f4e3aa9dfc2fbaab9ea1e3cf155a583f0209c92c0b362ab809707f"
+    },
+    {
+      "path": "frontend/study.css",
+      "bytes": 20834,
+      "sha256": "b329fa8327f632051d0d422adab026f95d4d2a83514490db40e244319b152fbd"
+    },
+    {
+      "path": "frontend/ui.js",
+      "bytes": 34321,
+      "sha256": "1a170c4f7bb6439145cac6557f47b459a67ecfd141d7de6afebe3178955818e7"
+    },
+    {
+      "path": "frontend/voice.js",
+      "bytes": 15808,
+      "sha256": "64f2087a74dd59f900dcc620406bb3fc6fdb358f0ae02ccaf413fab8c755b5bd"
+    },
+    {
+      "path": "model_parts/manifest.json",
+      "bytes": 2368,
+      "sha256": "d9d0ae0bc6d2f94a28aad001f350aef833b8ee050752d4282cbeff0d78662a2a"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part00",
+      "bytes": 20971520,
+      "sha256": "52a2b20219e075ed2782a9f9c628806c2dd193215d142d45553c9a5ad53e237e"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part01",
+      "bytes": 20971520,
+      "sha256": "371b4269a9b3c55850948972c6f569de0f1048e7377cfd0eb0a473126eba30d6"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part02",
+      "bytes": 20971520,
+      "sha256": "c031a0a50ed7503b393881615e1f63d7a4c61f1682dad5766dc055bcaab1f071"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part03",
+      "bytes": 20971520,
+      "sha256": "d304f64630a308f670c4b0cfde15ba42ce18a587a51198ab066fdd5e7d620c4b"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part04",
+      "bytes": 20971520,
+      "sha256": "378d6d2e27d8d52fd215aff02d8eabac7a64cdc9804cf97ef4bea357bc039ae5"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part05",
+      "bytes": 20971520,
+      "sha256": "3a42b27a3222fb5031c92aee3d654e16901dbf8f0b6e3fdaae50b20960becdf7"
+    },
+    {
+      "path": "model_parts/vosk-model-en-us-0.22-lgraph.part06",
+      "bytes": 4537001,
+      "sha256": "f1e52153c6a4ba297d6107cd0e854045636e8162f34cbcaf2f99dcb7866be604"
+    },
+    {
+      "path": "model_parts/vosk-model-small-en-us-0.15.part00",
+      "bytes": 20971520,
+      "sha256": "6c8eaee99dc0d71b0447bb26b270bbd66186d9d94052f02f9ba36023d7a5e97a"
+    },
+    {
+      "path": "model_parts/vosk-model-small-en-us-0.15.part01",
+      "bytes": 20145013,
+      "sha256": "acebda4acefbf0723c3b54236284dbad7f5063b50ec12319421e113ecf53487a"
+    },
+    {
+      "path": "package-lock.json",
+      "bytes": 15446,
+      "sha256": "b4b696d207d6b55f13e97344d777b6cfc6901eaf7a7f371b96e939653a401c59"
+    },
+    {
+      "path": "package.json",
+      "bytes": 426,
+      "sha256": "9ca5141e4b6d59cccd7322d6a10dfcba870b95efbd939899a42e30aa2cd9770f"
+    },
+    {
+      "path": "protocol.json",
+      "bytes": 5337,
+      "sha256": "824892f1e59d1b017e14750ba07eba7661dd582625d8947f5c55797c51c0da9f"
+    },
+    {
+      "path": "requirements.txt",
+      "bytes": 18,
+      "sha256": "0041d04f821378f895d6f281c79c315a81bd619d318d38b1f94195c422681a3c"
+    },
+    {
+      "path": "scripts/__init__.py",
+      "bytes": 40,
+      "sha256": "68fbce4598b22e50bc3d97e7d0131e71a9d30248a34ff6faacbe1ef52a9dbf2d"
+    },
+    {
+      "path": "scripts/check_concurrency.py",
+      "bytes": 2316,
+      "sha256": "51f34fabe2d17c4049a23ee94b0c148a4ee5b76c0b3434e684b136801a2221d6"
+    },
+    {
+      "path": "scripts/models.py",
+      "bytes": 1895,
+      "sha256": "956bea68bb69bc581b185fc9b02b456c128e8a801cf413ec5eb311c659d5b150"
+    },
+    {
+      "path": "scripts/package_release.py",
+      "bytes": 2429,
+      "sha256": "eea792ce4fbf6bd80e5d6ad53da0cd5636fd6570f90f9d7638454ae80127bc5a"
+    },
+    {
+      "path": "scripts/prepare_models.py",
+      "bytes": 4083,
+      "sha256": "e5b92c6f51557298eecc544c00875adf0f2ace196a7fd9909d1aae5151099580"
+    },
+    {
+      "path": "static/fonts/ChakraPetch-OFL.txt",
+      "bytes": 4396,
+      "sha256": "13831d02389d917d22fcfa6c79f98f8acbf61d230add0e73a4d4dc5f3bfb9e56"
+    },
+    {
+      "path": "static/fonts/ChakraPetch-SemiBold.ttf",
+      "bytes": 78604,
+      "sha256": "45264de3204ddbd5fb3e14a2402acd5c630d16650ae5fc221d2c52da46a6734b"
+    },
+    {
+      "path": "static/fonts/JetBrainsMono-OFL.txt",
+      "bytes": 4399,
+      "sha256": "b2fe5e8987594e9ffd1d2ca52a2f5d73eb8335243893c5d6254b5ad69269591d"
+    },
+    {
+      "path": "static/fonts/JetBrainsMono.ttf",
+      "bytes": 187208,
+      "sha256": "48715a42ec242c21e9f02692891e147d022299a52e48d5e413e1a942193ffeda"
+    },
+    {
+      "path": "static/fonts/Saira-OFL.txt",
+      "bytes": 4386,
+      "sha256": "f2665d4718b452b3818a877191355ac884a6b9b419d35408fe7ee487e9e8f30f"
+    },
+    {
+      "path": "static/fonts/Saira.ttf",
+      "bytes": 483700,
+      "sha256": "9d050fc5a01c85f74c4257c207d50b55d1e40c37308c642f974a2c5003231dde"
+    },
+    {
+      "path": "static/licenses/vosk-browser-LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    },
+    {
+      "path": "streamlit_app.py",
+      "bytes": 1870,
+      "sha256": "55abaacf571390714f2c51d280ed4920be9df7fdd4f65ddb7a8c2df98c3402ec"
+    },
+    {
+      "path": "tests/core.test.mjs",
+      "bytes": 10467,
+      "sha256": "542d6320eac5accd7066d693abb145eca7e93d6f744f46f889a2e14eeebc94b5"
+    },
+    {
+      "path": "tests/test_assets.py",
+      "bytes": 2112,
+      "sha256": "46f4960729a4fe82aa158c4b4190346cca7b1955fe95c709da3ee3a928159147"
+    },
+    {
+      "path": "tests/test_exports.py",
+      "bytes": 1323,
+      "sha256": "d6810cf27d67443c13c899bab09ab9e2828431b64e182b0266d3d5a7bbd6613f"
+    },
+    {
+      "path": "tests/voice.test.mjs",
+      "bytes": 6112,
+      "sha256": "af49e83b53aa73166c72837dc59dc22761a95efbc32abd70ea387325cb876bd8"
+    }
+  ]
+}

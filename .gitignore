@@ -1,0 +1,12 @@
+.venv/
+node_modules/
+__pycache__/
+.pytest_cache/
+.test-artifacts/
+static/models/*.tar.gz
+*.log
+.streamlit/secrets.toml
+.DS_Store
+playwright-report/
+test-results/
+.releases/

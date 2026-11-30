@@ -1,0 +1,170 @@
+# SwarmControl usability study
+
+A public, self-guided Streamlit experiment with working SwarmControl operator
+workflows. Seven exercises cover nine usability specifications. The fictional
+map, aircraft observations and chat replies are deterministic. Microphone input
+uses real local Vosk recognition. No aircraft or external controller can be operated.
+
+**No database, participant account, paid API, cloud recognition or extra hosting
+service is required.** Results remain in the participant's browser and are shown
+at the end for manual recording. CSV, JSON, clipboard and print controls are included.
+No raw microphone audio is saved.
+
+## Run locally
+
+Use Python 3.12:
+
+```sh
+python3 -m venv .venv
+.venv/bin/pip install -r requirements.txt
+.venv/bin/streamlit run streamlit_app.py
+```
+
+Open the printed local URL. The committed frontend bundle and model parts are
+sufficient; Node is needed only when editing the frontend:
+
+```sh
+npm ci
+npm run build
+npm test
+.venv/bin/python -m unittest discover -s tests -p 'test_*.py' -v
+```
+
+`model_parts/manifest.json` pins both existing Apache-2.0 Vosk models. Startup
+reconstructs and verifies their archives under `static/models/`. These ephemeral
+files contain public model data, never participant data. Parts fit GitHub's upload
+limits without Git LFS. Exclude environments, dependencies, test artifacts,
+Android sources, research data and local credentials from the deployment.
+
+## Deploy with the existing GitHub + Streamlit accounts
+
+1. Put **this directory's contents** at the study GitHub repository root.
+   Include the built `frontend/study.bundle.js`, `model_parts`, fonts, protocol,
+   helpers and `.streamlit/config.toml`.
+2. In Streamlit Community Cloud choose that repository, branch `main` and
+   entrypoint `streamlit_app.py`. Select Python 3.12. No secrets are needed.
+3. Set **Sharing → Who can view → public**. The repository may remain private.
+4. Open the URL while signed out. It must show setup without a login prompt.
+5. Pilot the full protocol with three general participants before freezing the
+   recruitment version. Software checks do not replace human audio checks.
+
+The first-round goal is 100 participants over time and 10 simultaneous sessions.
+Local load testing does not guarantee free-host capacity. Check deployed performance
+before sharing the recruitment link widely.
+
+## Experiment
+
+General participants use desktop/laptop Chrome, headphones, microphone and a quiet
+room. Setup and model downloads are outside the timer. Allow briefing 3 minutes,
+unscored practice 3, exercises 19 and debrief 5.
+
+Complete wording and exact prompts are versioned in `protocol.json` and displayed
+beside the app. Do not coach button choices. Help records assistance; Give up and
+timeout retain unsuccessful attempts.
+
+| Exercise | Budget | Exact messages / required activity |
+|---|---:|---|
+| Practice | 3 min | Find UAV 99; `Show battery for UAV 99.`; optionally try wake input. Practice is cleared. |
+| 1 — Controls | 90 s | Find UAV 51 details, then return to Task. |
+| 2 — Awareness | 180 s | Report grid, battery, arming and independent position/status freshness for UAV 51, 52 and 53. |
+| 3 — Feedback | 120 s | `Show fleet status.` Explain accepted, reply and unavailable Review. |
+| 4 — Prompts | 240 s | Save/reopen Fleet status → `Show fleet status.`; Battery status → `Show battery for UAV 51.`; Arming status → `Show throttle-arming status for UAV 51.` Then send Battery status. |
+| 5 — Voice + recall | 180 s | `SwarmControl, show status for UAV 54.` Report three requested facts and confidence without viewing the app during playback. |
+| 6 — Recovery | 120 s | Correct a reported natural recognition error; otherwise use the labeled UAV 52/51 example and query `Show battery for UAV 51.` |
+| 7 — Interrupt + Stop | 210 s | `SwarmControl, show fleet status.` Interrupt with `SwarmControl, show battery for UAV 51.` Finish with `SwarmControl, stop listening.` State whether the microphone is active. |
+
+Each exercise ends with the same 1–7 ease rating. The debrief asks about confusion,
+trust/uncertainty, voice preferences and the most important improvement.
+
+### Specification mapping
+
+These are the original **planning estimates for five operators**, not observed
+baselines for general participants. Group goals are provisional.
+
+| Aspect | Original estimated current | Proposed goal |
+|---|---|---|
+| Controls | 3/5; median 90 s | ≥80% independent within 45 s |
+| Awareness | 3/5 accurate within 120 s | 100% accurate within 90 s, including stale/unavailable fields |
+| Feedback | 3/5 correct | 100% correct; zero false completion claims |
+| Saved prompts | 3/5 within 240 s | ≥80% independent within 150 s; zero accidental sends |
+| Hands-free | 3/5 first attempt; about 4 s delay | ≥80% correct first attempt; median submission delay ≤3 s |
+| Spoken recall | About 2/3 facts | 100% recall all three facts, including uncertainty |
+| Error recovery | 2/5 independent within 75 s | Natural detection separate; ≥80% independent recovery within 30 s |
+| Interrupt/Stop | 3/5 interruption; 2/5 shutdown | ≥80% interruption; 100% verified Stop and correct microphone understanding |
+| Ease | Median 4/7 | Median ≥6/7 |
+
+A labeled recovery example does **not** establish unprompted detection. Natural
+recognition errors identified by participants are recorded separately. A self-guided
+study cannot independently observe outside help, screen viewing or headphone use.
+These observations do not establish Android field, endurance or ASR accuracy results.
+
+## Interface and behavior
+
+- Prepare / Task / Monitor / Review mirror the current Android information structure.
+- Task includes popup composition, immutable review, expanded conversation and the
+  saved prompt library. Saving never sends; confirmation sends exact text.
+- Map selection, pan, zoom, focus, layers and inspection use the same frozen
+  aircraft facts as Monitor and replies.
+- Monitor retains fleet/group navigation, collapsed rosters and read-only details.
+  Unknown altitude, endurance, voltage and health checks remain unavailable.
+- Review reports lifecycle data unavailable; chat never creates completed tasks.
+- Start new app session clears conversation/draft/selection but retains library,
+  connection, map and the separate experiment observations.
+- Connection controls change only the scripted study connection. Reconnection
+  never replays. Native USB/TLS, Android services/lock-screen behavior and unrelated
+  ATAK tools are outside this browser version.
+
+The finite grammar supports fleet/aircraft status, battery, position/location and
+arming queries. Spoken numbers and punctuation are normalized for matching without
+changing stored submissions. Unsupported wording gets a fixed reply. Acceptance is
+due after 300 ms and replies after 1.5 seconds; actual delivery timing is logged.
+
+## Speech
+
+`vosk-browser@0.0.8` runs in a Web Worker with checksum-verified Small English 0.15
+or English 0.22-lgraph. Scored voice exercises use Small 0.15. Changes stop
+listening; affected scored exercises are flagged. Headphone/browser/technical
+deviations stay visible.
+
+Speak-only mode recognizes `SwarmControl` / `swarm control`, plays a tone, strips
+the wake phrase and submits one final utterance after approximately 1.5 seconds
+of silence. Wake-only capture expires after ten seconds. Capture is bounded to
+120 seconds and 16,384 characters. Partials never send. Exact local phrases
+`SwarmControl cancel message` and `SwarmControl stop listening` cancel/stop.
+
+New reply bodies are read once in arrival order using a local English system
+voice, with no source prefix. Word-boundary chunks preserve the text. Playback
+waits during capture. Wake interruption stops playback while chat retains the
+whole reply. Echo cancellation is requested; exact playback echo is suppressed.
+Physical speaker/headset reliability requires pilot evidence.
+
+Popup dictation and Hey Swarm listening fill drafts only. A short microphone tap
+starts dictation; a 500 ms hold provides push-to-talk. Stop closes microphone
+tracks. A hidden/closed tab stops capture and requires explicit re-enable.
+
+## Local results and recovery
+
+The checkpoint contains anonymous session ID, profile, task events, submitted
+text/transcripts, answers, ratings, comments and app state. Browser storage is
+disclosed before explicit agreement. No participant-content callback goes to Python.
+
+Reload presents Resume instead of restarting audio. Affected timing is flagged;
+pending messages become uncertain and never replay. Corrupt checkpoints are
+preserved for explicit download/clear. Storage failures show a warning. Lost
+incognito/browser storage and another device cannot be recovered centrally.
+
+The end screen includes nine specification rows, outcomes/times/waits/ratings,
+detailed checks and comments. Failed, assisted and partial attempts remain visible.
+Missing/technical timing is unassessed, never zero latency. JSON retains event
+evidence; CSV includes summary rows plus exercise/profile/comment data. CSV cells
+are escaped against formulas.
+
+Use the downloadable blank recording sheet for manual aggregation: one row per
+session ID, separate success/failure/help/technical counts, explicit denominators
+and median timings. Do not infer unique people from browser report counts.
+
+## Verification
+
+See `VERIFICATION.md` for performed developer checks and pending human checks.
+No participant study, institutional determination, custom-model approval, Android
+phase completion or handset acceptance is implied.

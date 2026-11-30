@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "models": [
+    {
+      "id": "vosk-model-small-en-us-0.15",
+      "label": "Small English 0.15 \u00b7 41 MB",
+      "bytes": 41116533,
+      "sha256": "93b3c9c94491edf2440bc8c9f1f5e3daa7a540f861a0fc5714c49395ee1a761a",
+      "original_zip_sha256": "30f26242c4eb449f948e42cb302dd7a686cb29a3423a8367f99ff41780942498",
+      "parts": [
+        {
+          "file": "vosk-model-small-en-us-0.15.part00",
+          "sha256": "6c8eaee99dc0d71b0447bb26b270bbd66186d9d94052f02f9ba36023d7a5e97a"
+        },
+        {
+          "file": "vosk-model-small-en-us-0.15.part01",
+          "sha256": "acebda4acefbf0723c3b54236284dbad7f5063b50ec12319421e113ecf53487a"
+        }
+      ],
+      "license": "Apache-2.0",
+      "source": "https://alphacephei.com/vosk/models"
+    },
+    {
+      "id": "vosk-model-en-us-0.22-lgraph",
+      "label": "English 0.22-lgraph \u00b7 131 MB",
+      "bytes": 130366121,
+      "sha256": "85e10104402dac0b933aa7a380e2adc873ed57e1f2c5a00be42ba03277f06f3b",
+      "original_zip_sha256": "d9838b4aaa82a75c4a17f5aca300eaca129aaab2a7cbf951bafbb500eb9c4334",
+      "parts": [
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part00",
+          "sha256": "52a2b20219e075ed2782a9f9c628806c2dd193215d142d45553c9a5ad53e237e"
+        },
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part01",
+          "sha256": "371b4269a9b3c55850948972c6f569de0f1048e7377cfd0eb0a473126eba30d6"
+        },
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part02",
+          "sha256": "c031a0a50ed7503b393881615e1f63d7a4c61f1682dad5766dc055bcaab1f071"
+        },
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part03",
+          "sha256": "d304f64630a308f670c4b0cfde15ba42ce18a587a51198ab066fdd5e7d620c4b"
+        },
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part04",
+          "sha256": "378d6d2e27d8d52fd215aff02d8eabac7a64cdc9804cf97ef4bea357bc039ae5"
+        },
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part05",
+          "sha256": "3a42b27a3222fb5031c92aee3d654e16901dbf8f0b6e3fdaae50b20960becdf7"
+        },
+        {
+          "file": "vosk-model-en-us-0.22-lgraph.part06",
+          "sha256": "f1e52153c6a4ba297d6107cd0e854045636e8162f34cbcaf2f99dcb7866be604"
+        }
+      ],
+      "license": "Apache-2.0",
+      "source": "https://alphacephei.com/vosk/models"
+    }
+  ]
+}

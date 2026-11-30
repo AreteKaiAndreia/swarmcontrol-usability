@@ -1,0 +1,13 @@
+[server]
+enableStaticServing = true
+maxUploadSize = 1
+
+[browser]
+gatherUsageStats = false
+
+[theme]
+base = "dark"
+primaryColor = "#62d7de"
+backgroundColor = "#0d141a"
+secondaryBackgroundColor = "#18242d"
+textColor = "#eff4f5"

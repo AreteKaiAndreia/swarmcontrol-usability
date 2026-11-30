@@ -10,6 +10,9 @@ service is required.** Results remain in the participant's browser and are shown
 at the end for manual recording. CSV, JSON, clipboard and print controls are included.
 No raw microphone audio is saved.
 
+**Public study:** https://swarmcontrol-usability.streamlit.app/
+Participants can open it without signing in. Use desktop Chrome for the study.
+
 ## Run locally
 
 Use Python 3.12:
@@ -43,14 +46,17 @@ Android sources, research data and local credentials from the deployment.
    helpers and `.streamlit/config.toml`.
 2. In Streamlit Community Cloud choose that repository, branch `main` and
    entrypoint `streamlit_app.py`. Select Python 3.12. No secrets are needed.
-3. Set **Sharing → Who can view → public**. The repository may remain private.
+3. Make the app publicly viewable. This deployment uses the source-only public
+   repository `AreteKaiAndreia/swarmcontrol-usability`, expressly approved by the
+   owner; the existing Streamlit account could not deploy it while private.
 4. Open the URL while signed out. It must show setup without a login prompt.
 5. Pilot the full protocol with three general participants before freezing the
    recruitment version. Software checks do not replace human audio checks.
 
 The first-round goal is 100 participants over time and 10 simultaneous sessions.
-Local load testing does not guarantee free-host capacity. Check deployed performance
-before sharing the recruitment link widely.
+Ten simultaneous anonymous hosted startup sessions passed on 2026-11-29, taking
+about 4.65–5.87 seconds each. This bounded server check does not establish sustained
+free-host capacity, cold-start time or simultaneous client speech performance.
 
 ## Experiment
 

@@ -17,6 +17,11 @@ Pilot implementation; these are developer checks, not participant evidence.
 - Ten simultaneous real local WebSocket sessions receive the study component with
   unique server session IDs. Local startup measured about 0.67–0.70 seconds per
   session. This does not establish Community Cloud capacity or client ASR performance.
+- Ten simultaneous anonymous hosted WebSocket startup sessions received the study
+  component with unique server session IDs at the deployed app on 2026-11-29.
+  Startup took 4.65–5.87 seconds per session and delivered about 5.94 MB per session.
+  This bounded server/protocol check is not a sustained capacity guarantee, a cold
+  start measurement, ten human sessions or a client speech-load test.
 - Small 0.15 and 0.22-lgraph loaded through the real browser WebAssembly worker after checksum
   verification. Missing tar directory headers were fixed; versioned URLs prevent
   stale model archives.
@@ -29,27 +34,30 @@ Pilot implementation; these are developer checks, not participant evidence.
   not counted as a verified download. Export format tests remain separate.
 - Production npm audit reported zero known advisories after the UUID override.
 
-## Pending human/deployment evidence
+## Pending human evidence
 
 - Three general-participant pilots and wording/timing review.
 - Full actual spoken exchange, cue audibility, speaker/headset echo, false/missed
   wakes, silence timing, interruption and Stop on real audio routes.
-- Signed-out public access, cold startup and ten-client deployed load unless
-  subsequently recorded.
+- Cold startup and sustained capacity/client speech-load measurements.
 
 No Android package, device setting, simulator source, signing file, operational
 recording or pre-existing saved library changed for this browser implementation.
 
 ## Deployment checkpoint
 
-The source-only repository is https://github.com/AreteKaiAndreia/swarmcontrol-usability
-(branch main). It remains private. The existing Streamlit account is signed in,
-but its deployment form cannot read this private repository. Automatic approval
-review rejected a change to public visibility because a public app does not itself
-authorize public source. Explicit owner approval is pending; no public deployment
-is claimed and the visibility change was not retried.
+The owner explicitly approved making only the source-only repository
+https://github.com/AreteKaiAndreia/swarmcontrol-usability public. Its visibility
+was changed and verified, and branch main was deployed with Python 3.12 using the
+existing Streamlit account. No additional service, secret or account was added.
+
+Public app: https://swarmcontrol-usability.streamlit.app/
+
+An anonymous in-app browser opened the complete setup screen without a sign-in
+prompt. The hosted Small 0.15 model loaded through the actual browser worker and
+showed “Model ready · microphone off.” The hosted startup check above also passed.
 
 Chrome separately loaded Small 0.15 and displayed the working practice/exploration
-interface with a correlated scripted battery answer. A completed synthetic report
+interface locally with a correlated scripted battery answer. A completed synthetic report
 survived reload. The interface preview is kept locally as a QA artifact, not
 participant evidence.

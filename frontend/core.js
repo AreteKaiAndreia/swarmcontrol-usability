@@ -298,7 +298,7 @@ export function scoreTask(id,form,events,state,protocol) {
     const speech=submitted.filter(e=>e.source==="speech");
     const first=speech[0],r=first?route(first.text):{};
     const enable=first?[...events].reverse().find(e=>e.type==="voice_enabled"&&e.at<=first.at):null;
-    const interactions=first&&enable?events.filter(e=>e.type==="app_interaction"&&e.at>enable.at&&e.at<first.at):[];
+    const interactions=first&&enable?events.filter(e=>["app_interaction","handsfree_interaction"].includes(e.type)&&e.at>enable.at&&e.at<first.at):[];
     metrics.firstAttemptCorrect=!!first&&r.intent==="status"&&r.id==="54"&&answeredIds.has(first.messageId);
     metrics.submissionDelayMs=first?.metadata?.submissionDelayMs??null;
     metrics.handsFree=!!enable&&interactions.length===0;

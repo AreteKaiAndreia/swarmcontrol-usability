@@ -4,7 +4,7 @@ Pilot implementation; these are developer checks, not participant evidence.
 
 ## Performed
 
-- 30 passing Node tests cover deterministic facts, identity, message correlation,
+- 31 passing Node tests cover deterministic facts, identity, message correlation,
   acceptance versus answer, no replay, safe explicit retry, saved prompts, app reset,
   scoring, natural versus injected recovery, timeout/help, missing values, exports
   and ten independent engines.

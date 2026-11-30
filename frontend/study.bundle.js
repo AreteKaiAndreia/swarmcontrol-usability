@@ -1114,7 +1114,7 @@ function scoreTask(id, form, events, state, protocol) {
     const speech = submitted.filter((e2) => e2.source === "speech");
     const first = speech[0], r = first ? route(first.text) : {};
     const enable = first ? [...events].reverse().find((e2) => e2.type === "voice_enabled" && e2.at <= first.at) : null;
-    const interactions = first && enable ? events.filter((e2) => e2.type === "app_interaction" && e2.at > enable.at && e2.at < first.at) : [];
+    const interactions = first && enable ? events.filter((e2) => ["app_interaction", "handsfree_interaction"].includes(e2.type) && e2.at > enable.at && e2.at < first.at) : [];
     metrics.firstAttemptCorrect = !!first && r.intent === "status" && r.id === "54" && answeredIds.has(first.messageId);
     metrics.submissionDelayMs = first?.metadata?.submissionDelayMs ?? null;
     metrics.handsFree = !!enable && interactions.length === 0;
@@ -2459,6 +2459,7 @@ function mount(component) {
     void action(node.dataset.action, node);
   });
   root.addEventListener("keydown", (event) => {
+    if (engine.active && engine.task.id === 5 && voice.enabled) engine.log("handsfree_interaction", { kind: "keyboard" });
     if (event.target.closest("[data-app]") && Date.now() - lastKeyLog > 500) {
       engine.log("app_interaction", { kind: "keyboard" });
       lastKeyLog = Date.now();
@@ -2499,6 +2500,7 @@ function mount(component) {
     }
   });
   root.addEventListener("pointerdown", (event) => {
+    if (engine.active && engine.task.id === 5 && voice.enabled) engine.log("handsfree_interaction", { kind: "pointer" });
     const mic = event.target.closest('[data-action="dictate"],[data-action="dictate-editor"]');
     if (mic && !voice.enabled) {
       held = { x: event.clientX, y: event.clientY, timer: setTimeout(() => {
@@ -2548,6 +2550,7 @@ function mount(component) {
     } else drag = null;
   });
   root.addEventListener("wheel", (event) => {
+    if (engine.active && engine.task.id === 5 && voice.enabled) engine.log("handsfree_interaction", { kind: "wheel" });
     if (!event.target.closest(".training-map")) return;
     event.preventDefault();
     engine.app.camera.zoom = Math.max(0.5, Math.min(4, engine.app.camera.zoom * (event.deltaY < 0 ? 1.1 : 1 / 1.1)));

@@ -151,3 +151,11 @@ test("BROWSER-002: group map selection remains independent of fleet query recipi
   const m=engine.submit("Show fleet status.");assert.deepEqual(m.selectedIds,[]);
   engine.navigate("Task");assert.deepEqual(engine.app.selectionIds,["51","52","53","54"]);
 });
+test("BROWSER-004: study-panel input also breaks the hands-free criterion",()=>{
+  const {engine,advance}=setup();task(engine,5);engine.log("voice_enabled");advance(10);
+  engine.log("handsfree_interaction",{kind:"pointer"});advance(10);
+  const message=engine.submit("Show status for UAV 54.","speech",{submissionDelayMs:1500});
+  advance(1500);engine.tick();engine.log("playback_started",{messageId:message.id});
+  engine.state.forms={heardBattery:"64",heardArmed:"disarmed",heardFreshness:"stale",looked:"no"};
+  assert.equal(engine.finishTask().metrics.handsFree,false);
+});

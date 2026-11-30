@@ -296,6 +296,7 @@ export default function mount(component){
     void action(node.dataset.action,node);
   });
   root.addEventListener("keydown",event=>{
+    if(engine.active&&engine.task.id===5&&voice.enabled)engine.log("handsfree_interaction",{kind:"keyboard"});
     if(event.target.closest("[data-app]")&&Date.now()-lastKeyLog>500){
       engine.log("app_interaction",{kind:"keyboard"});lastKeyLog=Date.now();
     }
@@ -321,6 +322,7 @@ export default function mount(component){
     if((event.key==="Enter"||event.key===" ")&&event.target.matches("g[data-action]")){event.preventDefault();void action(event.target.dataset.action,event.target);}
   });
   root.addEventListener("pointerdown",event=>{
+    if(engine.active&&engine.task.id===5&&voice.enabled)engine.log("handsfree_interaction",{kind:"pointer"});
     const mic=event.target.closest('[data-action="dictate"],[data-action="dictate-editor"]');
     if(mic&&!voice.enabled){
       held={x:event.clientX,y:event.clientY,timer:setTimeout(()=>{heldFired=true;void voice.start("draft",engine.app.model);},500)};
@@ -348,6 +350,7 @@ export default function mount(component){
     if(drag?.moved){engine.log("map_panned");save();setTimeout(()=>{drag=null;render();},0);}else drag=null;
   });
   root.addEventListener("wheel",event=>{
+    if(engine.active&&engine.task.id===5&&voice.enabled)engine.log("handsfree_interaction",{kind:"wheel"});
     if(!event.target.closest(".training-map"))return;
     event.preventDefault();
     engine.app.camera.zoom=Math.max(0.5,Math.min(4,engine.app.camera.zoom*(event.deltaY<0?1.1:1/1.1)));

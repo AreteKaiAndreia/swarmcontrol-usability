@@ -2,6 +2,39 @@
 
 Pilot implementation; these are developer checks, not participant evidence.
 
+## Version 1.1 — mission-tasking and Kokoro voice
+
+- 39 passing Node tests, including all prior domain/voice lifecycle checks,
+  finite mission requests and spoken grid aliases, rejection of unknown grids
+  or changed restriction radii, requested-location annotations without movement,
+  tasking-specific scoring, and all possible reply segments in the Kokoro bank.
+- 74 Kokoro-82M v1.0 / af_heart clips generated locally from fixed fictional
+  reply bodies. The bank is 8,491,842 bytes; every clip's exact text, hash and
+  generation provenance is recorded. Grid digits are rendered individually.
+- Tests exercise actual audio-asset fetching/integrity with a decoded-audio
+  double, corruption/missing/cross-origin failure and cancellation before a late
+  download. Wake/queue/readout tests inject a playback double; they do not prove
+  physical speaker quality or acoustic interruption.
+- A real local browser decoded and played the Kokoro sound check through to
+  “Kokoro Heart ready · microphone off.” A synthetic walkthrough verified area
+  tasking/transmission review, requested-grid inspection, all three saved prompts
+  and intended send, labeled grid recovery, the requested LZ radius and nine-row
+  results. Voice capture was skipped and marked unavailable. The walkthrough
+  comment labels it developer input, not participant evidence.
+- The first requested-grid inspector was occluded by an aircraft marker; a
+  separate Inspect requests control was added and verified without changing
+  aircraft selection targets.
+- Real Streamlit AppTest startup passed for version 1.1.
+- Four Python reconstruction/export tests pass. Production dependency audit
+  reports zero known vulnerabilities.
+- Existing version 1.0 checkpoints are preserved for explicit download; version
+  1.1 uses separate progress and scoring. Results must not be pooled across
+  changed task/voice conditions.
+
+The earlier version's checks below are historical evidence, not a claim that
+all new scenarios have been tested by participants.
+
+
 ## Performed
 
 - 31 passing Node tests cover deterministic facts, identity, message correlation,

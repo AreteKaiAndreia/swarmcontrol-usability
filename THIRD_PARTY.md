@@ -18,3 +18,15 @@ application-wide open-source license.
 
 The map, neutral aircraft badges and fixtures are original prototype assets.
 No LUCID or unresolved-license tactical symbol images are redistributed.
+
+- **Kokoro-82M v1.0 / af_heart**: Apache-2.0 model weights and inference library;
+  https://huggingface.co/hexgrad/Kokoro-82M and https://github.com/hexgrad/kokoro .
+  `static/speech` contains generated fictional reply clips, not model weights or
+  participant recordings. The public model revision, weight/voice hashes,
+  generation settings, dependencies and clip integrity are in its manifest.
+  The author gives Heart an A grade in the voice reference; this is not a new
+  independent listening evaluation. Apache text is in `static/licenses/Kokoro-LICENSE`.
+  Local authoring uses Kokoro/Misaki, PyTorch, Transformers, spaCy's MIT-licensed
+  English model, SoundFile and FFmpeg. No authoring runtime, eSpeak binary, model
+  weights or environment is shipped to participants. eSpeak-ng's GPL fallback
+  is an authoring dependency, not a browser dependency.

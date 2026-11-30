@@ -10,3 +10,7 @@ static/models/*.tar.gz
 playwright-report/
 test-results/
 .releases/
+
+.tts-venv/
+.tts-cache/
+.web-venv/

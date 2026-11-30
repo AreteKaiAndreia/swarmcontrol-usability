@@ -3,12 +3,12 @@ import assert from "node:assert/strict";
 import {BrowserVoice} from "../frontend/voice.js";
 import {playbackChunks} from "../frontend/core.js";
 
-globalThis.window={speechSynthesis:{}};
-globalThis.SpeechSynthesisUtterance=class{constructor(text){this.text=text;}};
-globalThis.speechSynthesis={cancel(){},speak(){}};
+globalThis.window={};
 function fixture(){
   const events=[],sent=[],drafts=[],issues=[];
-  const voice=new BrowserVoice({models:[{id:"test"}],event:(type,data)=>events.push({type,...data}),
+  const tts={spoken:[],current:null,metadata:()=>({name:"Kokoro Heart",lang:"en-US"}),
+    cancel(){this.current=null;},play(text,context,callbacks){this.spoken.push(text);this.current=callbacks;callbacks.start();}};
+  const voice=new BrowserVoice({tts,models:[{id:"test"}],event:(type,data)=>events.push({type,...data}),
     submit:(text,meta)=>sent.push({text,meta}),draft:text=>drafts.push(text),change(){},technical:s=>issues.push(s)});
   voice.enabled=true;voice.mode="speak";voice.loadedId="test";
   voice.context={sampleRate:16000,state:"running",close:async()=>{}};
@@ -16,7 +16,7 @@ function fixture(){
   voice.tone=()=>{};
   voice.newRecognizer();
   const cleanup=()=>{clearInterval(voice.timer);voice.context=null;voice.model=null;voice.enabled=false;};
-  return {voice,events,sent,drafts,issues,cleanup};
+  return {voice,tts,events,sent,drafts,issues,cleanup};
 }
 test("VOICE-002: continuous wake phrase is stripped and final utterance sends once",()=>{
   const f=fixture();
@@ -59,20 +59,20 @@ test("VOICE-002: wake-only timeout and cancel do not send",()=>{
 });
 test("VOICE-003: replies queue during capture and are read once without prefixes",()=>{
   const f=fixture(),spoken=[];
-  speechSynthesis.speak=u=>spoken.push(u.text);f.voice.ttsVoice={lang:"en-US"};
+  f.tts.spoken=spoken;
   try{
     f.voice.capture={id:"capture"};
     const text="Battery 72 percent. ".repeat(35);
     f.voice.enqueue({id:"reply",reply:text});f.voice.enqueue({id:"reply",reply:text});
     assert.equal(spoken.length,0);assert.equal(f.voice.queue.length,1);
     f.voice.capture=null;f.voice.pump();
-    while(f.voice.playback)f.voice.utterance.onend();
+    while(f.voice.playback)f.tts.current.end();
     assert.equal(spoken.join(""),text);
     assert.equal(f.events.filter(e=>e.type==="playback_started").length,1);
   }finally{f.cleanup();}
 });
 test("VOICE-004: wake interrupts playback and retains a new capture",()=>{
-  const f=fixture();speechSynthesis.speak=()=>{};f.voice.ttsVoice={lang:"en-US"};
+  const f=fixture();
   try{
     f.voice.enqueue({id:"reply",reply:"This is the fleet status."});
     f.voice.onText("swarm control show battery",false);
@@ -81,7 +81,7 @@ test("VOICE-004: wake interrupts playback and retains a new capture",()=>{
   }finally{f.cleanup();}
 });
 test("VOICE-004: exact playback echo containing wake phrase cannot submit",()=>{
-  const f=fixture();speechSynthesis.speak=()=>{};f.voice.ttsVoice={lang:"en-US"};
+  const f=fixture();
   try{
     const text="SwarmControl status is available.";
     f.voice.enqueue({id:"echo",reply:text});

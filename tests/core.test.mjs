@@ -9,9 +9,9 @@ test("BROWSER-002: exact fixture values, stale and unavailable remain distinct",
   assert.match(fixtureReply(p,"Show battery for UAV 51."),/72 percent/);
   assert.match(fixtureReply(p,"Show status for UAV 52."),/38 percent, throttle armed.*stale, 18/s);
   assert.match(fixtureReply(p,"Show status for UAV 53."),/battery unavailable, throttle-arming status unavailable/);
-  assert.match(fixtureReply(p,"Show location for UAV 51."),/10S GE 42790 31050/);
+  assert.match(fixtureReply(p,"Show location for UAV 51."),/10S GE 49240 51920/);
   assert.equal(fixtureReply(p,"Drop a payload now."),"Prompt not recognized in this study. Please retry.");
-  assert.match(fixtureReply(p,"Show battery for UAV 999."),/999 is unavailable/);
+  assert.match(fixtureReply(p,"Show battery for UAV 999."),/requested UAV is unavailable/);
 });
 test("ASR-013: number normalization preserves requested identity and intent",()=>{
   assert.deepEqual(route("Show battery for U A V fifty-two!"),{intent:"battery",id:"52"});
@@ -79,33 +79,34 @@ test("BROWSER-004: stale last-known and unavailable values are valid accurate an
 });
 test("BROWSER-004: receipt and replies cannot establish task completion",()=>{
   const {engine,advance}=setup();task(engine,3);
-  engine.submit("Show fleet status.");advance(1500);engine.tick();
+  engine.submit("Conduct an area sweep IVO grid 4924 5193.");advance(1500);engine.tick();
+  engine.log("request_inspected",{key:"sweep"});engine.navigate("Review");
   engine.state.forms={accepted:"complete",reply:"complete",review:"complete"};
   const result=engine.finishTask();assert.equal(result.passed,false);assert.equal(result.metrics.falseCompletionClaims,3);
 });
 test("BROWSER-004: saved-prompt scoring requires reopening all three and intended delivery",()=>{
   const {engine,advance}=setup();task(engine,4);
   for(const prompt of p.savedPrompts){const item=engine.savePrompt(null,prompt.title,prompt.text);engine.log("prompt_viewed",{title:item.title,text:item.text});}
-  engine.submit("Show battery for UAV 51.","saved");advance(1500);engine.tick();
+  engine.submit(p.savedPrompts[0].text,"saved");advance(1500);engine.tick();
   const result=engine.finishTask();assert.equal(result.passed,true);assert.equal(result.metrics.accidentalSends,0);
 });
 test("BROWSER-004: fabricated voice/draft typing cannot pass hands-free submission",()=>{
   const {engine,advance}=setup();task(engine,5);
-  engine.submit("Show status for UAV 54.","typed");advance(1500);engine.tick();
-  engine.state.forms={heardBattery:"64",heardArmed:"disarmed",heardFreshness:"stale",looked:"no"};
+  engine.submit("Conduct an area sweep IVO grid 4932 5201.","typed");advance(1500);engine.tick();
+  engine.state.forms={heardGrid:"4932 5201",heardGroup:"2",heardExecution:"unconfirmed",looked:"no"};
   assert.equal(engine.finishTask().passed,false);
 });
 test("BROWSER-004: injected recovery does not count as natural error detection",()=>{
   const {engine,advance}=setup();task(engine,6);
   assert.equal(engine.app.chat[0].source,"example");assert.equal(engine.events.some(e=>e.type==="message_submitted"),false);
-  engine.submit("Show battery for UAV 51.");advance(1500);engine.tick();
+  engine.submit("Conduct an area sweep IVO grid 4924 5193.");advance(1500);engine.tick();
   const result=engine.finishTask();assert.equal(result.passed,true);assert.equal(result.metrics.kind,"injected");
   assert.equal(result.metrics.errorDetection,"not_assessed");
 });
 test("BROWSER-004: natural recovery requires the intended answer to arrive",()=>{
   const {engine,advance}=setup();task(engine,5);
-  const wrong=engine.submit("Show status for UAV 52.","speech");engine.markError(wrong.id);
-  engine.submit("Show status for UAV 54.","speech");
+  const wrong=engine.submit("Conduct an area sweep IVO grid 4924 5183.","speech");engine.markError(wrong.id);
+  engine.submit("Conduct an area sweep IVO grid 4932 5201.","speech");
   assert.equal(engine.state.naturalErrors[0].recoveredAt,undefined);
   advance(1500);engine.tick();assert.ok(engine.state.naturalErrors[0].recoveredAt);
   task(engine,6);assert.equal(engine.state.recovery.kind,"natural");assert.equal(engine.finishTask().passed,true);
@@ -154,8 +155,8 @@ test("BROWSER-002: group map selection remains independent of fleet query recipi
 test("BROWSER-004: study-panel input also breaks the hands-free criterion",()=>{
   const {engine,advance}=setup();task(engine,5);engine.log("voice_enabled");advance(10);
   engine.log("handsfree_interaction",{kind:"pointer"});advance(10);
-  const message=engine.submit("Show status for UAV 54.","speech",{submissionDelayMs:1500});
+  const message=engine.submit("Conduct an area sweep IVO grid 4932 5201.","speech",{submissionDelayMs:1500});
   advance(1500);engine.tick();engine.log("playback_started",{messageId:message.id});
-  engine.state.forms={heardBattery:"64",heardArmed:"disarmed",heardFreshness:"stale",looked:"no"};
+  engine.state.forms={heardGrid:"4932 5201",heardGroup:"2",heardExecution:"unconfirmed",looked:"no"};
   assert.equal(engine.finishTask().metrics.handsFree,false);
 });

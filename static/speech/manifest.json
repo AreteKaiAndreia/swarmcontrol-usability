@@ -1,0 +1,615 @@
+{
+  "model": "hexgrad/Kokoro-82M",
+  "version": "1.0",
+  "voice": "af_heart",
+  "language": "en-US",
+  "license": "Apache-2.0",
+  "revision": "f3ff3571791e39611d31c381e3a41a3af07b4987",
+  "modelSha256": "496dba118d1a58f5f3db2efc88dbdc216e0483fc89fe6e47ee1f2c53f18ad1e4",
+  "voiceSha256": "0ab5709b8ffab19bfd849cd11d98f75b60af7733253ad0d67b12382a102cb4ff",
+  "generation": "Pre-generated fixed reply bodies; no runtime inference service.",
+  "speed": 1.0,
+  "dependencies": {
+    "kokoro": "0.9.4",
+    "misaki": "0.9.4",
+    "torch": "2.15.0",
+    "transformers": "5.24.1",
+    "soundfile": "0.13.1",
+    "spacy": "3.8.18",
+    "en-core-web-sm": "3.8.0"
+  },
+  "clips": [
+    {
+      "text": "Sound check. You should hear this clearly.",
+      "spokenText": "Sound check. You should hear this clearly.",
+      "url": "app/static/speech/873363a7f903f8f65f30b448.mp3?v=e0bb7c06db70a1df",
+      "sha256": "e0bb7c06db70a1df799ee50c71bec9a0d8846b3c44c106ff9b69b71c86726d95",
+      "bytes": 32877,
+      "durationSeconds": 2.65
+    },
+    {
+      "text": "Hold request received for training grid 4917 5173. Execution is not confirmed; task reporting is unavailable.",
+      "spokenText": "Hold request received for training grid four nine one seven five one seven three. Execution is not confirmed; task reporting is unavailable.",
+      "url": "app/static/speech/854787ac0fe8942b7af9e6d4.mp3?v=9ca4899d2888e8e5",
+      "sha256": "9ca4899d2888e8e5cae24a20ad251e005af0cfd9ef16338556ebcf487c3a4431",
+      "bytes": 122445,
+      "durationSeconds": 10.125
+    },
+    {
+      "text": "Area sweep request received for training grid 4924 5193. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+      "spokenText": "Area sweep request received for training grid four nine two four five one nine three. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+      "url": "app/static/speech/9576e9ace39cd2cc06eff51c.mp3?v=f06469c8dc43e1d3",
+      "sha256": "f06469c8dc43e1d38998af902fcdd08e39a4f71f3a30a1c43afaca42a7d67991",
+      "bytes": 156429,
+      "durationSeconds": 12.95
+    },
+    {
+      "text": "Area sweep request received for training grid 4932 5201. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+      "spokenText": "Area sweep request received for training grid four nine three two five two zero one. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+      "url": "app/static/speech/6310ad012c4fec90a3fd5b49.mp3?v=0054ae16206254cd",
+      "sha256": "0054ae16206254cd2788dfb51a1dddcbc0c6e3988a4b1368728c446a0be1020f",
+      "bytes": 156429,
+      "durationSeconds": 12.95
+    },
+    {
+      "text": "Area sweep request received for training grid 4924 5183. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+      "spokenText": "Area sweep request received for training grid four nine two four five one eight three. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+      "url": "app/static/speech/5e8a89890b22677b546b8e67.mp3?v=f87921f5dfc298b5",
+      "sha256": "f87921f5dfc298b5f143b51da5e1476e8dccea0bf575680275af0367ab4e06d5",
+      "bytes": 153549,
+      "durationSeconds": 12.7
+    },
+    {
+      "text": "Hold request received for training grid 4908 5180. Execution is not confirmed; task reporting is unavailable.",
+      "spokenText": "Hold request received for training grid four nine zero eight five one eight zero. Execution is not confirmed; task reporting is unavailable.",
+      "url": "app/static/speech/85c2324c0f5801e71fc4566a.mp3?v=95b027986e89d1e5",
+      "sha256": "95b027986e89d1e5c94ef8093a454de5918fd10c0fbeeb9eb37bff6f86daa609",
+      "bytes": 118701,
+      "durationSeconds": 9.8
+    },
+    {
+      "text": "Return request received for your training location at grid 4917 5173. Execution is not confirmed; task reporting is unavailable.",
+      "spokenText": "Return request received for your training location at grid four nine one seven five one seven three. Execution is not confirmed; task reporting is unavailable.",
+      "url": "app/static/speech/e4b30aabf154431cd2f56e37.mp3?v=78fff214de808581",
+      "sha256": "78fff214de808581c5cd1ce9392d05f20ad1ffe1d24891b1c19258963ec3528d",
+      "bytes": 137133,
+      "durationSeconds": 11.35
+    },
+    {
+      "text": "Temporary restriction request received for a 500-foot radius around LZ Dodo. Activation is not confirmed; task reporting is unavailable. The map shows the requested boundary only.",
+      "spokenText": "Temporary restriction request received for a 500-foot radius around LZ Dodo. Activation is not confirmed; task reporting is unavailable. The map shows the requested boundary only.",
+      "url": "app/static/speech/40a1d5b328c30c1389fa0c80.mp3?v=d9867d34405f9c73",
+      "sha256": "d9867d34405f9c73e040e108d8db1f7672f08ffa7c35f592cace4842f5fcfd40",
+      "bytes": 165933,
+      "durationSeconds": 13.75
+    },
+    {
+      "text": "Prompt not recognized in this study. Please retry.",
+      "spokenText": "Prompt not recognized in this study. Please retry.",
+      "url": "app/static/speech/b13afc10f7f8643e3c176773.mp3?v=61ccfa91234a30af",
+      "sha256": "61ccfa91234a30af5a3fdc0b2bea244f58f56a76cd34e98b8c150240c6767ce9",
+      "bytes": 43533,
+      "durationSeconds": 3.55
+    },
+    {
+      "text": "The requested UAV is unavailable in this study snapshot.",
+      "spokenText": "The requested U A V is unavailable in this study snapshot.",
+      "url": "app/static/speech/0a53eb23d382adcae6b54e92.mp3?v=9646491f8a2759b5",
+      "sha256": "9646491f8a2759b56c6f384506a4287767f410a63a5ef3b58de39079f5b9f8a6",
+      "bytes": 51021,
+      "durationSeconds": 4.175
+    },
+    {
+      "text": "UAV 51: battery 72 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49240 51920. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 51: battery 72 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine two four zero five one nine two zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/9bb4bd06701183772f9b0a36.mp3?v=ebb8e6fa4fcb23e7",
+      "sha256": "ebb8e6fa4fcb23e7bf26c61762f6b533ab7de7955f02821a9ab76065e7013d58",
+      "bytes": 192429,
+      "durationSeconds": 15.95
+    },
+    {
+      "text": "UAV 52: battery 38 percent, throttle armed. Flight status is stale, 18 seconds old. Position 10S GE 49360 52070. Position is stale, 18 seconds old.\n\n",
+      "spokenText": "U A V 52: battery 38 percent, throttle armed. Flight status is stale, 18 seconds old. Position one zero S G E four nine three six zero five two zero seven zero. Position is stale, 18 seconds old.",
+      "url": "app/static/speech/107b04578311e96734cb43ae.mp3?v=52068f1e26ff8029",
+      "sha256": "52068f1e26ff8029871358f2468be9e86202e13848eaddefb4a6904264331ee3",
+      "bytes": 200781,
+      "durationSeconds": 16.65
+    },
+    {
+      "text": "UAV 53: battery unavailable, throttle-arming status unavailable. Flight status is unavailable. Position 10S GE 49020 51790. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 53: battery unavailable, throttle-arming status unavailable. Flight status is unavailable. Position one zero S G E four nine zero two zero five one seven nine zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/548ca29d7beb0cfba691d1dc.mp3?v=fd1f48e7c51086f9",
+      "sha256": "fd1f48e7c51086f955ae22493607394dae8b8e436a1f874eb77f14d23c7ccbed",
+      "bytes": 199917,
+      "durationSeconds": 16.575
+    },
+    {
+      "text": "UAV 54: battery 64 percent, throttle disarmed. Flight status is stale, 18 seconds old. Position 10S GE 49300 51850. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 54: battery 64 percent, throttle disarmed. Flight status is stale, 18 seconds old. Position one zero S G E four nine three zero zero five one eight five zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/66400ea3683af7433b6bbd3d.mp3?v=9d2f072cfff38553",
+      "sha256": "9d2f072cfff3855300ca72871c98fc5f2c442936c0be03c5e7ef0f38db08ce73",
+      "bytes": 202221,
+      "durationSeconds": 16.775
+    },
+    {
+      "text": "UAV 1: battery 89 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 48880 52110. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 1: battery 89 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four eight eight eight zero five two one one zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/695c041464269551cbe98b20.mp3?v=2b5bb2f836dae71e",
+      "sha256": "2b5bb2f836dae71e888196f34a3c49badb0cc7c741d212ecccc19c317b59e8f9",
+      "bytes": 182061,
+      "durationSeconds": 15.075
+    },
+    {
+      "text": "UAV 2: battery 88 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49070 52200. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 2: battery 88 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine zero seven zero five two two zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/84dc9144d775dfc75feaedbf.mp3?v=fcb56fbb7392f435",
+      "sha256": "fcb56fbb7392f435fffab36a537879c2a4c8c31a95046a5750386b7b1ec7280a",
+      "bytes": 190413,
+      "durationSeconds": 15.775
+    },
+    {
+      "text": "UAV 3: battery 87 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49460 51900. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 3: battery 87 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine four six zero five one nine zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/5ac5ffdd5c01feec478ffb57.mp3?v=5139cdcf2f07e1a5",
+      "sha256": "5139cdcf2f07e1a59d321e8a7c0a1f7a249422839a61ff7ca29b1c671a0ad049",
+      "bytes": 191565,
+      "durationSeconds": 15.875
+    },
+    {
+      "text": "UAV 4: battery 86 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49320 51690. Position is current, 2 seconds old.",
+      "spokenText": "U A V 4: battery 86 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine three two zero five one six nine zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/94e1a491edcbc1ada9b7fcd1.mp3?v=b9c6cf5ca3a9b505",
+      "sha256": "b9c6cf5ca3a9b50539a06077fb7f00b97b0c44263505963d8d34d88605fc13a5",
+      "bytes": 190989,
+      "durationSeconds": 15.825
+    },
+    {
+      "text": "UAV 51: battery 72 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49240 51920. Position is current, 2 seconds old.",
+      "spokenText": "U A V 51: battery 72 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine two four zero five one nine two zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/11f1cda6950f5222c6cd7f6c.mp3?v=c9ec355be31d9bb2",
+      "sha256": "c9ec355be31d9bb22e9453ec9aab85414395a5c7b58df5a301f236dcf0acb5ac",
+      "bytes": 192429,
+      "durationSeconds": 15.95
+    },
+    {
+      "text": "UAV 52: battery 38 percent, throttle armed. Flight status is stale, 18 seconds old. Position 10S GE 49360 52070. Position is stale, 18 seconds old.",
+      "spokenText": "U A V 52: battery 38 percent, throttle armed. Flight status is stale, 18 seconds old. Position one zero S G E four nine three six zero five two zero seven zero. Position is stale, 18 seconds old.",
+      "url": "app/static/speech/f8e71132cdcd77b62c7287a4.mp3?v=ceadb55603ffdcb2",
+      "sha256": "ceadb55603ffdcb2a15689388a992fca13d897c323d2a2cac630c3be8a8538ff",
+      "bytes": 200781,
+      "durationSeconds": 16.65
+    },
+    {
+      "text": "UAV 53: battery unavailable, throttle-arming status unavailable. Flight status is unavailable. Position 10S GE 49020 51790. Position is current, 2 seconds old.",
+      "spokenText": "U A V 53: battery unavailable, throttle-arming status unavailable. Flight status is unavailable. Position one zero S G E four nine zero two zero five one seven nine zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/0906ee74006da256da9422a5.mp3?v=7e01fe0a0c56abdd",
+      "sha256": "7e01fe0a0c56abddbcd1a6e8240e36a444557782d4c927fbc895956323680bb7",
+      "bytes": 199917,
+      "durationSeconds": 16.575
+    },
+    {
+      "text": "UAV 54: battery 64 percent, throttle disarmed. Flight status is stale, 18 seconds old. Position 10S GE 49300 51850. Position is current, 2 seconds old.",
+      "spokenText": "U A V 54: battery 64 percent, throttle disarmed. Flight status is stale, 18 seconds old. Position one zero S G E four nine three zero zero five one eight five zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/10a02e66dceb2cf87f1f40eb.mp3?v=b6868ac477807963",
+      "sha256": "b6868ac477807963514b1570862800158d418dd24f649e7076f5e0c4a6a5f1f9",
+      "bytes": 202221,
+      "durationSeconds": 16.775
+    },
+    {
+      "text": "UAV 1: battery 89 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 48880 52110. Position is current, 2 seconds old.",
+      "spokenText": "U A V 1: battery 89 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four eight eight eight zero five two one one zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/702fdcdf6067cfe7ef23a5ba.mp3?v=2f3854835096b2a5",
+      "sha256": "2f3854835096b2a5953cf1ebbce3d5c55549566ff1e40a700ec9bc816853c25f",
+      "bytes": 182061,
+      "durationSeconds": 15.075
+    },
+    {
+      "text": "UAV 2: battery 88 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49070 52200. Position is current, 2 seconds old.",
+      "spokenText": "U A V 2: battery 88 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine zero seven zero five two two zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/9e4ae836686bb2b963e6a7bc.mp3?v=e079f083cff2295e",
+      "sha256": "e079f083cff2295e3e18a2df0fcb90b893caf838fdced8c00e60252fefb2d5ba",
+      "bytes": 190413,
+      "durationSeconds": 15.775
+    },
+    {
+      "text": "UAV 3: battery 87 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49460 51900. Position is current, 2 seconds old.",
+      "spokenText": "U A V 3: battery 87 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine four six zero five one nine zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/d09a9e907c181a80220e8172.mp3?v=d7c312cf0a9782a9",
+      "sha256": "d7c312cf0a9782a91c5f7b639ee6b00ab576a3d885acc65d7bb34f7e54ee246f",
+      "bytes": 191565,
+      "durationSeconds": 15.875
+    },
+    {
+      "text": "UAV 51: battery 72 percent. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 51: battery 72 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/2685397d3e58d83867d85052.mp3?v=e4415b07438b77db",
+      "sha256": "e4415b07438b77db27933962747a1cdf4f2dac95c8a1a06d7fc4bf7f669662a0",
+      "bytes": 77517,
+      "durationSeconds": 6.375
+    },
+    {
+      "text": "UAV 52: battery 38 percent. Flight status is stale, 18 seconds old.\n\n",
+      "spokenText": "U A V 52: battery 38 percent. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/016548d6a4bfc448d4e2209c.mp3?v=b42e6eb195f9ab9f",
+      "sha256": "b42e6eb195f9ab9fd37b6b592d935af11ad1f023e0141912215c5d9c3acbbbfe",
+      "bytes": 80685,
+      "durationSeconds": 6.626
+    },
+    {
+      "text": "UAV 53: battery unavailable. Flight status is unavailable.\n\n",
+      "spokenText": "U A V 53: battery unavailable. Flight status is unavailable.",
+      "url": "app/static/speech/948a9d3cda55d70ae238386b.mp3?v=c5dd091bffcf0425",
+      "sha256": "c5dd091bffcf0425ed0f8e9faa793097219492e1b65187c8f8e9db722ee0affa",
+      "bytes": 65709,
+      "durationSeconds": 5.4
+    },
+    {
+      "text": "UAV 54: battery 64 percent. Flight status is stale, 18 seconds old.\n\n",
+      "spokenText": "U A V 54: battery 64 percent. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/7a75dbb347abccb33999b491.mp3?v=a2d24555916aa80a",
+      "sha256": "a2d24555916aa80a8de6509bb82eb318b6f7e927acfc2c504671bdebff74f2ff",
+      "bytes": 83565,
+      "durationSeconds": 6.875
+    },
+    {
+      "text": "UAV 1: battery 89 percent. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 1: battery 89 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/061ff333b5b4c25d30126b30.mp3?v=f89fe3de7770ec55",
+      "sha256": "f89fe3de7770ec550c22c45fa700ddb9ee2dcf980b97f5368e17f18d66c0ff24",
+      "bytes": 69741,
+      "durationSeconds": 5.725
+    },
+    {
+      "text": "UAV 2: battery 88 percent. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 2: battery 88 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/1d12593d9fd25b81a4fe403d.mp3?v=ccd6c382e249eeba",
+      "sha256": "ccd6c382e249eeba80cab8a5e709ffef33f0251df6e6966af1455f7c0a7dbb0e",
+      "bytes": 69741,
+      "durationSeconds": 5.725
+    },
+    {
+      "text": "UAV 3: battery 87 percent. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 3: battery 87 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/8428130d536ccff38f7970d0.mp3?v=59b80e9756865a9d",
+      "sha256": "59b80e9756865a9d4c540287a6d3ae23c2a17d9be497ca854c5365c9c0982866",
+      "bytes": 74349,
+      "durationSeconds": 6.1
+    },
+    {
+      "text": "UAV 4: battery 86 percent. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 4: battery 86 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/be70dab53c9849625e1f59e8.mp3?v=bc5078dd056ba80e",
+      "sha256": "bc5078dd056ba80e8b27d0172d00602a453f27b8c3d045ce9e41d8203f18db43",
+      "bytes": 72621,
+      "durationSeconds": 5.975
+    },
+    {
+      "text": "UAV 51: battery 72 percent. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 51: battery 72 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/b3dc30e6abe59e7c97f153de.mp3?v=44a77766f9562689",
+      "sha256": "44a77766f9562689e015959d9ae9b3b28adbc3a213a4e4e92d84002c0bfd4d25",
+      "bytes": 77517,
+      "durationSeconds": 6.375
+    },
+    {
+      "text": "UAV 52: battery 38 percent. Flight status is stale, 18 seconds old.",
+      "spokenText": "U A V 52: battery 38 percent. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/67d83588006e544251e5a3ba.mp3?v=d64a9348d33f888e",
+      "sha256": "d64a9348d33f888e32569e10e3397a690e9eb71304953105100191541b80d27c",
+      "bytes": 80685,
+      "durationSeconds": 6.626
+    },
+    {
+      "text": "UAV 53: battery unavailable. Flight status is unavailable.",
+      "spokenText": "U A V 53: battery unavailable. Flight status is unavailable.",
+      "url": "app/static/speech/bb1c92358821480c7a3b9432.mp3?v=cc2cc859a0607b3f",
+      "sha256": "cc2cc859a0607b3f3a3c07ba3700944b5e5ef9df671d9c0f1f82e12e527163f6",
+      "bytes": 65709,
+      "durationSeconds": 5.4
+    },
+    {
+      "text": "UAV 54: battery 64 percent. Flight status is stale, 18 seconds old.",
+      "spokenText": "U A V 54: battery 64 percent. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/ec873be82c91c40812b084a0.mp3?v=5e986a102ad3fbc2",
+      "sha256": "5e986a102ad3fbc2b8aab87c817a92a36a8b400b5c4c015a211af250bd37e0c3",
+      "bytes": 83565,
+      "durationSeconds": 6.875
+    },
+    {
+      "text": "UAV 1: battery 89 percent. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 1: battery 89 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/931c878a0a13cf324a4081a6.mp3?v=9809cd5b1936428f",
+      "sha256": "9809cd5b1936428f03df6546923aefadcf239537f0630f2e96f5efa88efd4eed",
+      "bytes": 69741,
+      "durationSeconds": 5.725
+    },
+    {
+      "text": "UAV 2: battery 88 percent. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 2: battery 88 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/ac8e773a6f7dbfe11f8d3839.mp3?v=7f5580393e6e958d",
+      "sha256": "7f5580393e6e958d9cd025d2c01e2ea6a0a544e5ca3aae415e366cb166fef42f",
+      "bytes": 69741,
+      "durationSeconds": 5.725
+    },
+    {
+      "text": "UAV 3: battery 87 percent. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 3: battery 87 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/93e3ac450471aa132e5c1bd9.mp3?v=bb59f8ae8af9dc8d",
+      "sha256": "bb59f8ae8af9dc8d2470c1f58f1414db327d015badf7e412b9f2875c466227cc",
+      "bytes": 74349,
+      "durationSeconds": 6.1
+    },
+    {
+      "text": "UAV 51: throttle disarmed. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 51: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/945ca64540edfe51e351fbed.mp3?v=07b790077d740254",
+      "sha256": "07b790077d74025489081a4d34ecc10553da7c0173a268eb708ef09d030da66e",
+      "bytes": 72621,
+      "durationSeconds": 5.975
+    },
+    {
+      "text": "UAV 52: throttle armed. Flight status is stale, 18 seconds old.\n\n",
+      "spokenText": "U A V 52: throttle armed. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/3e9c0bca177355c58c53fee1.mp3?v=ccedb6b048fa8ac1",
+      "sha256": "ccedb6b048fa8ac1bde4c61e70bdc0b434f9ba778a581904b2914dcd9bc17b91",
+      "bytes": 72333,
+      "durationSeconds": 5.95
+    },
+    {
+      "text": "UAV 53: throttle-arming status unavailable. Flight status is unavailable.\n\n",
+      "spokenText": "U A V 53: throttle-arming status unavailable. Flight status is unavailable.",
+      "url": "app/static/speech/1ba45901c3d1076840b7a684.mp3?v=e1d20fab14a0b6ab",
+      "sha256": "e1d20fab14a0b6abe5e6b7b39c6573186554074bbcc013869580ccd85ada5f82",
+      "bytes": 77229,
+      "durationSeconds": 6.35
+    },
+    {
+      "text": "UAV 54: throttle disarmed. Flight status is stale, 18 seconds old.\n\n",
+      "spokenText": "U A V 54: throttle disarmed. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/93efda2bb44727557bac1d15.mp3?v=5a381d983777587b",
+      "sha256": "5a381d983777587b5541054caa6566760593fab8a5e74c4871565c1a934c0886",
+      "bytes": 76941,
+      "durationSeconds": 6.325
+    },
+    {
+      "text": "UAV 1: throttle disarmed. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 1: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/4e7f161c4f64b35100fa5f5b.mp3?v=717694696a41edb7",
+      "sha256": "717694696a41edb7f9b990969dc5dfac751f365ba6bc49528d4e1cec715cb44b",
+      "bytes": 66285,
+      "durationSeconds": 5.426
+    },
+    {
+      "text": "UAV 2: throttle disarmed. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 2: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/857e1f418162636423874616.mp3?v=94984e24ced52b5f",
+      "sha256": "94984e24ced52b5fa93de7e183a1e67c557994bba56c2a2f37ffa6076dbeb434",
+      "bytes": 67149,
+      "durationSeconds": 5.5
+    },
+    {
+      "text": "UAV 3: throttle disarmed. Flight status is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 3: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/0904eb6c9fde7ea5b352512a.mp3?v=0d4b043963fae071",
+      "sha256": "0d4b043963fae07192e637b760be8dd10100175d290f6d5a90f50e9fa97fc5ca",
+      "bytes": 67149,
+      "durationSeconds": 5.5
+    },
+    {
+      "text": "UAV 4: throttle disarmed. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 4: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/457941581bbb4339e02efdef.mp3?v=b8b16b856c65462c",
+      "sha256": "b8b16b856c65462c55e2d51697ee8b7bce402c9eddc8e1e2ca7a14d266475426",
+      "bytes": 66861,
+      "durationSeconds": 5.475
+    },
+    {
+      "text": "UAV 51: throttle disarmed. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 51: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/7804a3389ae8080ad1129eb9.mp3?v=18a5c8e30aa5aca6",
+      "sha256": "18a5c8e30aa5aca6a7f17f7df3cc8361a4da29cef47fb96cca74b374c72d78a0",
+      "bytes": 72621,
+      "durationSeconds": 5.975
+    },
+    {
+      "text": "UAV 52: throttle armed. Flight status is stale, 18 seconds old.",
+      "spokenText": "U A V 52: throttle armed. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/7492a929e6397b40188d3cd6.mp3?v=e6322e3d1ec843c0",
+      "sha256": "e6322e3d1ec843c0e9f2209e1e0315578334f3bf77a7873d1a2726c49e8f9343",
+      "bytes": 72333,
+      "durationSeconds": 5.95
+    },
+    {
+      "text": "UAV 53: throttle-arming status unavailable. Flight status is unavailable.",
+      "spokenText": "U A V 53: throttle-arming status unavailable. Flight status is unavailable.",
+      "url": "app/static/speech/721ce9818845efdce615c425.mp3?v=aa10ef0d30c8317d",
+      "sha256": "aa10ef0d30c8317dbba2734a6863f86c3b20a1188612ef55ac2d1f2df94819cc",
+      "bytes": 77229,
+      "durationSeconds": 6.35
+    },
+    {
+      "text": "UAV 54: throttle disarmed. Flight status is stale, 18 seconds old.",
+      "spokenText": "U A V 54: throttle disarmed. Flight status is stale, 18 seconds old.",
+      "url": "app/static/speech/f1c119eee9b0ebb38cd70134.mp3?v=eb76a33cf6b607fb",
+      "sha256": "eb76a33cf6b607fbee97691d6ac4ddfc2ee1336ef53d87324fdc7d50722d6418",
+      "bytes": 76941,
+      "durationSeconds": 6.325
+    },
+    {
+      "text": "UAV 1: throttle disarmed. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 1: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/bc8bf136d6b605ae5f0f5442.mp3?v=0a3375ce35014cfc",
+      "sha256": "0a3375ce35014cfca51ec35911efc9d088667e83c79d0dbc8772c1f6f643057a",
+      "bytes": 66285,
+      "durationSeconds": 5.426
+    },
+    {
+      "text": "UAV 2: throttle disarmed. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 2: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/4dfbcf119264c2ac0a207fe3.mp3?v=28f4d61d956c47a8",
+      "sha256": "28f4d61d956c47a8f1290f5d99fe955def280b5d1113e595df0a868da5faba79",
+      "bytes": 67149,
+      "durationSeconds": 5.5
+    },
+    {
+      "text": "UAV 3: throttle disarmed. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 3: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/4340931dce0c6a170f2a27fa.mp3?v=897c95d583e69a13",
+      "sha256": "897c95d583e69a135eb36f6daf52173e2cf2e56b085f9c0ca317385116ee7a58",
+      "bytes": 67149,
+      "durationSeconds": 5.5
+    },
+    {
+      "text": "UAV 51. Position 10S GE 49240 51920. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 51. Position one zero S G E four nine two four zero five one nine two zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/ec2e7fb230700aec348f9e52.mp3?v=ddbe78d23aff74bc",
+      "sha256": "ddbe78d23aff74bce741cf12e1ec83085119e520149e864117fcea96acd05180",
+      "bytes": 120717,
+      "durationSeconds": 9.975
+    },
+    {
+      "text": "UAV 52. Position 10S GE 49360 52070. Position is stale, 18 seconds old.\n\n",
+      "spokenText": "U A V 52. Position one zero S G E four nine three six zero five two zero seven zero. Position is stale, 18 seconds old.",
+      "url": "app/static/speech/98fa1e4869045d7693c0de74.mp3?v=2ee1435f18f85ba4",
+      "sha256": "2ee1435f18f85ba473cb4b3b0748db0ec0cd302ace93b8cec2b7db1661990d5e",
+      "bytes": 127629,
+      "durationSeconds": 10.55
+    },
+    {
+      "text": "UAV 53. Position 10S GE 49020 51790. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 53. Position one zero S G E four nine zero two zero five one seven nine zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/ddaae45bcc2be8f595d9f880.mp3?v=64a2c4661357765e",
+      "sha256": "64a2c4661357765e5379859fad56860c4ca6c7a90a105fc098b3025f40ed901f",
+      "bytes": 124461,
+      "durationSeconds": 10.275
+    },
+    {
+      "text": "UAV 54. Position 10S GE 49300 51850. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 54. Position one zero S G E four nine three zero zero five one eight five zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/4d251a46eb98366074a81215.mp3?v=13b4d944f29be9fc",
+      "sha256": "13b4d944f29be9fcf0a6b070e43d99fce92862df30e4c074134eb16b85d86658",
+      "bytes": 121869,
+      "durationSeconds": 10.075
+    },
+    {
+      "text": "UAV 1. Position 10S GE 48880 52110. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 1. Position one zero S G E four eight eight eight zero five two one one zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/2732f552f9c7a19117d9d648.mp3?v=c34acb7bbf35a459",
+      "sha256": "c34acb7bbf35a45990853137e4da152404a6f8ec066fd8f76af34f609855c542",
+      "bytes": 110925,
+      "durationSeconds": 9.15
+    },
+    {
+      "text": "UAV 2. Position 10S GE 49070 52200. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 2. Position one zero S G E four nine zero seven zero five two two zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/ebd6efed5c58026e443820de.mp3?v=367209b44a0d710f",
+      "sha256": "367209b44a0d710fc2223fe04c4f079933fc014a0944eafc3604edc78a0cbe79",
+      "bytes": 118125,
+      "durationSeconds": 9.75
+    },
+    {
+      "text": "UAV 3. Position 10S GE 49460 51900. Position is current, 2 seconds old.\n\n",
+      "spokenText": "U A V 3. Position one zero S G E four nine four six zero five one nine zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/52599d7856643df38707e680.mp3?v=dd8d21420121f171",
+      "sha256": "dd8d21420121f1712bf9e41707d23cfc6ae6a71e50a63a1e5de55d1e90714772",
+      "bytes": 117837,
+      "durationSeconds": 9.725
+    },
+    {
+      "text": "UAV 4. Position 10S GE 49320 51690. Position is current, 2 seconds old.",
+      "spokenText": "U A V 4. Position one zero S G E four nine three two zero five one six nine zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/2a818b2f160a38f4e6c1a043.mp3?v=a5d14036b38d7ef4",
+      "sha256": "a5d14036b38d7ef426616376145b028087fc15197e80ee5a7fae87389d7ea91d",
+      "bytes": 116109,
+      "durationSeconds": 9.6
+    },
+    {
+      "text": "UAV 51. Position 10S GE 49240 51920. Position is current, 2 seconds old.",
+      "spokenText": "U A V 51. Position one zero S G E four nine two four zero five one nine two zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/0d8c83e3b160553d4ea10e8b.mp3?v=1b86bd87ccaac5b9",
+      "sha256": "1b86bd87ccaac5b9b15a194726bcb58ecc17150bf4dc7590be36dbd286b451d8",
+      "bytes": 120717,
+      "durationSeconds": 9.975
+    },
+    {
+      "text": "UAV 52. Position 10S GE 49360 52070. Position is stale, 18 seconds old.",
+      "spokenText": "U A V 52. Position one zero S G E four nine three six zero five two zero seven zero. Position is stale, 18 seconds old.",
+      "url": "app/static/speech/e621188f35089ea8c84a2fd9.mp3?v=645753476f7b4a34",
+      "sha256": "645753476f7b4a346bb63bae5c28466bc91fa573b562c8f73cdf02dd4790761a",
+      "bytes": 127629,
+      "durationSeconds": 10.55
+    },
+    {
+      "text": "UAV 53. Position 10S GE 49020 51790. Position is current, 2 seconds old.",
+      "spokenText": "U A V 53. Position one zero S G E four nine zero two zero five one seven nine zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/ae53468c4d7cc45bcc917572.mp3?v=dcc9544126eba0fe",
+      "sha256": "dcc9544126eba0fe232ccc2dfed0fcaf2036c46f4656e45eaa5e8c65b96184e1",
+      "bytes": 124461,
+      "durationSeconds": 10.275
+    },
+    {
+      "text": "UAV 54. Position 10S GE 49300 51850. Position is current, 2 seconds old.",
+      "spokenText": "U A V 54. Position one zero S G E four nine three zero zero five one eight five zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/78189e02b1410ad8862fa8a6.mp3?v=8e766685b6c554d6",
+      "sha256": "8e766685b6c554d65bc81bcb0f29edde938e9a79578459a0248afd03ef7122fb",
+      "bytes": 121869,
+      "durationSeconds": 10.075
+    },
+    {
+      "text": "UAV 1. Position 10S GE 48880 52110. Position is current, 2 seconds old.",
+      "spokenText": "U A V 1. Position one zero S G E four eight eight eight zero five two one one zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/70a6670c9f920d47e787e689.mp3?v=8a475c20969f0cd4",
+      "sha256": "8a475c20969f0cd4bb4b7a1d78011d821172bb77696712dbf3543e014c6345f8",
+      "bytes": 110925,
+      "durationSeconds": 9.15
+    },
+    {
+      "text": "UAV 2. Position 10S GE 49070 52200. Position is current, 2 seconds old.",
+      "spokenText": "U A V 2. Position one zero S G E four nine zero seven zero five two two zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/b5945bf10345540bd1edfa52.mp3?v=9f1ccd5ee2790557",
+      "sha256": "9f1ccd5ee2790557a85bb20aec00c55b9975919ce5fb1f273d777428371a07d7",
+      "bytes": 118125,
+      "durationSeconds": 9.75
+    },
+    {
+      "text": "UAV 3. Position 10S GE 49460 51900. Position is current, 2 seconds old.",
+      "spokenText": "U A V 3. Position one zero S G E four nine four six zero five one nine zero zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/7a6d93617e7f2f66eeaca4de.mp3?v=1af0d4535bb93687",
+      "sha256": "1af0d4535bb93687537aacf6675a0e7828c3e11527d2ab967c5d69c7dad76dc4",
+      "bytes": 117837,
+      "durationSeconds": 9.725
+    },
+    {
+      "text": "UAV 99: battery 90 percent, throttle disarmed. Flight status is current, 2 seconds old. Position 10S GE 49150 51970. Position is current, 2 seconds old.",
+      "spokenText": "U A V 99: battery 90 percent, throttle disarmed. Flight status is current, 2 seconds old. Position one zero S G E four nine one five zero five one nine seven zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/18ec5228d4da6e4fd67d5e5a.mp3?v=55d821ae2cd2082a",
+      "sha256": "55d821ae2cd2082a3be3fc32b77835aa35be24b29dc737faed4d4082bcefac70",
+      "bytes": 193293,
+      "durationSeconds": 16.025
+    },
+    {
+      "text": "UAV 99: battery 90 percent. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 99: battery 90 percent. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/5d020b150cb2cb7310ad8f51.mp3?v=df3da93348b7da6e",
+      "sha256": "df3da93348b7da6ecab5c3c3412f9f7a340a1941c1ff948c0ec225e2401478c7",
+      "bytes": 73485,
+      "durationSeconds": 6.026
+    },
+    {
+      "text": "UAV 99: throttle disarmed. Flight status is current, 2 seconds old.",
+      "spokenText": "U A V 99: throttle disarmed. Flight status is current, 2 seconds old.",
+      "url": "app/static/speech/1cfbbb9386f4ca6458498972.mp3?v=16d9b17fd3f139de",
+      "sha256": "16d9b17fd3f139dee44d50fbad99cfb164a801100fe28724666c83e7aa031a72",
+      "bytes": 71757,
+      "durationSeconds": 5.9
+    },
+    {
+      "text": "UAV 99. Position 10S GE 49150 51970. Position is current, 2 seconds old.",
+      "spokenText": "U A V 99. Position one zero S G E four nine one five zero five one nine seven zero. Position is current, 2 seconds old.",
+      "url": "app/static/speech/a38d32216ad4784f16ef1f3f.mp3?v=6fb144453e1a76f0",
+      "sha256": "6fb144453e1a76f08028fe1a3d85570ba08745cec27262ad814f68b317184a52",
+      "bytes": 124749,
+      "durationSeconds": 10.3
+    }
+  ]
+}

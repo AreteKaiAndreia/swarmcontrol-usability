@@ -1,32 +1,225 @@
 {
-  "version": "1.0.0",
-  "scenario": "training-snapshot-2026-11-v1",
+  "version": "1.1.0",
+  "scenario": "fictional-mission-tasking-v2",
   "studyTitle": "SwarmControl usability study",
   "ackMs": 300,
   "replyMs": 1500,
   "aircraft": [
-    {"id":"51","grid":"10S GE 42790 31050","battery":72,"armed":false,"positionAge":2,"statusAge":2,"positionFreshness":"current","statusFreshness":"current","airframe":"Rotary-wing","subswarm":"2","x":460,"y":350},
-    {"id":"52","grid":"10S GE 42910 31200","battery":38,"armed":true,"positionAge":18,"statusAge":18,"positionFreshness":"stale","statusFreshness":"stale","airframe":"Rotary-wing","subswarm":"2","x":580,"y":200},
-    {"id":"53","grid":"10S GE 42570 30920","battery":null,"armed":null,"positionAge":2,"statusAge":null,"positionFreshness":"current","statusFreshness":"unavailable","airframe":"Rotary-wing","subswarm":"2","x":240,"y":480},
-    {"id":"54","grid":"10S GE 42850 30980","battery":64,"armed":false,"positionAge":2,"statusAge":18,"positionFreshness":"current","statusFreshness":"stale","airframe":"Rotary-wing","subswarm":"2","x":520,"y":420},
-    {"id":"1","grid":"10S GE 42430 31240","battery":89,"armed":false,"positionAge":2,"statusAge":2,"positionFreshness":"current","statusFreshness":"current","airframe":"Fixed-wing","subswarm":"1","x":100,"y":160},
-    {"id":"2","grid":"10S GE 42620 31330","battery":88,"armed":false,"positionAge":2,"statusAge":2,"positionFreshness":"current","statusFreshness":"current","airframe":"Fixed-wing","subswarm":"1","x":290,"y":70},
-    {"id":"3","grid":"10S GE 43010 31030","battery":87,"armed":false,"positionAge":2,"statusAge":2,"positionFreshness":"current","statusFreshness":"current","airframe":"Fixed-wing","subswarm":"1","x":680,"y":370},
-    {"id":"4","grid":"10S GE 42870 30820","battery":86,"armed":false,"positionAge":2,"statusAge":2,"positionFreshness":"current","statusFreshness":"current","airframe":"Fixed-wing","subswarm":"1","x":540,"y":580}
+    {
+      "id": "51",
+      "grid": "10S GE 49240 51920",
+      "battery": 72,
+      "armed": false,
+      "positionAge": 2,
+      "statusAge": 2,
+      "positionFreshness": "current",
+      "statusFreshness": "current",
+      "airframe": "Rotary-wing",
+      "subswarm": "2",
+      "x": 460,
+      "y": 350
+    },
+    {
+      "id": "52",
+      "grid": "10S GE 49360 52070",
+      "battery": 38,
+      "armed": true,
+      "positionAge": 18,
+      "statusAge": 18,
+      "positionFreshness": "stale",
+      "statusFreshness": "stale",
+      "airframe": "Rotary-wing",
+      "subswarm": "2",
+      "x": 580,
+      "y": 200
+    },
+    {
+      "id": "53",
+      "grid": "10S GE 49020 51790",
+      "battery": null,
+      "armed": null,
+      "positionAge": 2,
+      "statusAge": null,
+      "positionFreshness": "current",
+      "statusFreshness": "unavailable",
+      "airframe": "Rotary-wing",
+      "subswarm": "2",
+      "x": 240,
+      "y": 480
+    },
+    {
+      "id": "54",
+      "grid": "10S GE 49300 51850",
+      "battery": 64,
+      "armed": false,
+      "positionAge": 2,
+      "statusAge": 18,
+      "positionFreshness": "current",
+      "statusFreshness": "stale",
+      "airframe": "Rotary-wing",
+      "subswarm": "2",
+      "x": 520,
+      "y": 420
+    },
+    {
+      "id": "1",
+      "grid": "10S GE 48880 52110",
+      "battery": 89,
+      "armed": false,
+      "positionAge": 2,
+      "statusAge": 2,
+      "positionFreshness": "current",
+      "statusFreshness": "current",
+      "airframe": "Fixed-wing",
+      "subswarm": "1",
+      "x": 100,
+      "y": 160
+    },
+    {
+      "id": "2",
+      "grid": "10S GE 49070 52200",
+      "battery": 88,
+      "armed": false,
+      "positionAge": 2,
+      "statusAge": 2,
+      "positionFreshness": "current",
+      "statusFreshness": "current",
+      "airframe": "Fixed-wing",
+      "subswarm": "1",
+      "x": 290,
+      "y": 70
+    },
+    {
+      "id": "3",
+      "grid": "10S GE 49460 51900",
+      "battery": 87,
+      "armed": false,
+      "positionAge": 2,
+      "statusAge": 2,
+      "positionFreshness": "current",
+      "statusFreshness": "current",
+      "airframe": "Fixed-wing",
+      "subswarm": "1",
+      "x": 680,
+      "y": 370
+    },
+    {
+      "id": "4",
+      "grid": "10S GE 49320 51690",
+      "battery": 86,
+      "armed": false,
+      "positionAge": 2,
+      "statusAge": 2,
+      "positionFreshness": "current",
+      "statusFreshness": "current",
+      "airframe": "Fixed-wing",
+      "subswarm": "1",
+      "x": 540,
+      "y": 580
+    }
   ],
-  "practiceAircraft":{"id":"99","grid":"10S GE 42700 31100","battery":90,"armed":false,"positionAge":2,"statusAge":2,"positionFreshness":"current","statusFreshness":"current","airframe":"Rotary-wing","subswarm":"2","x":370,"y":300},
-  "savedPrompts":[
-    {"title":"Fleet status","text":"Show fleet status."},
-    {"title":"Battery status","text":"Show battery for UAV 51."},
-    {"title":"Arming status","text":"Show throttle-arming status for UAV 51."}
+  "practiceAircraft": {
+    "id": "99",
+    "grid": "10S GE 49150 51970",
+    "battery": 90,
+    "armed": false,
+    "positionAge": 2,
+    "statusAge": 2,
+    "positionFreshness": "current",
+    "statusFreshness": "current",
+    "airframe": "Rotary-wing",
+    "subswarm": "2",
+    "x": 370,
+    "y": 300
+  },
+  "savedPrompts": [
+    {
+      "title": "Sweep North",
+      "text": "Conduct an area sweep IVO grid 4924 5193."
+    },
+    {
+      "title": "Hold West",
+      "text": "Hold position IVO grid 4908 5180."
+    },
+    {
+      "title": "Return to user",
+      "text": "Return to my location."
+    }
   ],
-  "tasks":[
-    {"id":1,"title":"Find your way","aspect":"Finding controls","seconds":90,"goal":"Find UAV 51’s details, then return to Task.","prompts":[],"hint":"Drone information can be reached from Monitor or by selecting an aircraft on the map."},
-    {"id":2,"title":"Report aircraft status","aspect":"Accurate status awareness","seconds":180,"goal":"Report the location, battery and throttle-arming status of UAV 51, UAV 52 and UAV 53. Identify information that is stale or unavailable.","prompts":[],"hint":"Each aircraft’s details includes Navigation, Flight and Freshness. Report last-known values as last-known."},
-    {"id":3,"title":"Interpret system feedback","aspect":"Understanding system feedback","seconds":120,"goal":"Send the status query below. Inspect its delivery state, the reply and Review, then answer the three questions.","prompts":["Show fleet status."],"hint":"Task contains Chat. Review reports tasks separately from the conversation."},
-    {"id":4,"title":"Prepare reusable prompts","aspect":"Preparing and reusing prompts","seconds":240,"goal":"Create the three named prompts below. Save all three, reopen each, then send Battery status.","prompts":[],"hint":"Preplanned Missions is a title/text library reached from Task. Saving a prompt and sending it are separate actions."},
-    {"id":5,"title":"Ask and listen hands-free","aspect":"Hands-free input and spoken replies","seconds":180,"goal":"Enable Speak-only mode. Without using the mouse or keyboard afterward, say the phrase below. Listen without looking at the application. Then report the battery, throttle-arming status and freshness you heard.","prompts":["SwarmControl, show status for UAV 54."],"hint":"Speak-only mode is configured under Prepare → Speech settings. Wait for Listening for SwarmControl before speaking."},
-    {"id":6,"title":"Recover the intended answer","aspect":"Recognizing and recovering from errors","seconds":120,"goal":"If you reported a natural recognition error, obtain the originally intended information. Otherwise, a labeled example shows an incorrect transcript: you intended UAV 51, but the example asks about UAV 52. Obtain the intended battery information using speech or typing.","prompts":["Show battery for UAV 51."],"hint":"A new query can correct the requested aircraft. Typing is available through Chat."},
-    {"id":7,"title":"Interrupt and stop","aspect":"Interrupting and stopping voice","seconds":210,"goal":"Enable Speak-only mode again if needed. Ask for fleet status. While the reply is playing, interrupt with the battery query below. After its answer, stop listening using the final phrase. Then report whether the microphone is active.","prompts":["SwarmControl, show fleet status.","SwarmControl, show battery for UAV 51.","SwarmControl, stop listening."],"hint":"Speak-only mode can be enabled under Prepare → Speech settings. Say SwarmControl during playback to interrupt; stop listening must release the microphone."}
-  ]
+  "tasks": [
+    {
+      "id": 1,
+      "title": "Check your aircraft before tasking",
+      "aspect": "Finding controls",
+      "seconds": 90,
+      "goal": "You are preparing to task the swarm. Find UAV 51\u2019s details to check its identity and reported condition, then return to Task.",
+      "prompts": [],
+      "hint": "Drone information can be reached from Monitor or by selecting an aircraft on the map."
+    },
+    {
+      "id": 2,
+      "title": "Give the commander a readiness update",
+      "aspect": "Accurate status awareness",
+      "seconds": 180,
+      "goal": "Before a planned area sweep, your commander asks where UAV 51, UAV 52 and UAV 53 are, their battery levels and throttle-arming status. Report those values and identify stale or unavailable information. Do not assume readiness from missing data.",
+      "prompts": [],
+      "hint": "Each aircraft\u2019s details includes Navigation, Flight and Freshness. Report last-known values as last-known."
+    },
+    {
+      "id": 3,
+      "title": "Task an area sweep",
+      "aspect": "Understanding system feedback",
+      "seconds": 120,
+      "goal": "Your commander requests an area sweep in the fictional training area. Send the exact message below for the vicinity of grid 4924 5193. Inspect the requested location on the map, the delivery state, the reply and Review. Explain what has and has not been confirmed.",
+      "prompts": [
+        "Conduct an area sweep IVO grid 4924 5193."
+      ],
+      "hint": "Task contains Chat. Review reports tasks separately from the conversation."
+    },
+    {
+      "id": 4,
+      "title": "Prepare missions before departure",
+      "aspect": "Preparing and reusing prompts",
+      "seconds": 240,
+      "goal": "Before leaving the training base, prepare the three anticipated mission prompts below. Save all three and reopen each to verify its text. When told to begin the northern sweep, send only Sweep North.",
+      "prompts": [],
+      "hint": "Preplanned Missions is a title/text library reached from Task. Saving a prompt and sending it are separate actions."
+    },
+    {
+      "id": 5,
+      "title": "Retask the swarm hands-free",
+      "aspect": "Hands-free input and spoken replies",
+      "seconds": 180,
+      "goal": "You are moving and cannot use the screen. Enable Speak-only mode, then say the phrase below without mouse or keyboard input. Listen without looking at the application. Afterward, report the requested grid, the requested subswarm and whether execution was confirmed.",
+      "prompts": [
+        "SwarmControl, conduct an area sweep IVO grid 4932 5201."
+      ],
+      "hint": "Speak-only mode is configured under Prepare \u2192 Speech settings. Wait for Listening for SwarmControl before speaking."
+    },
+    {
+      "id": 6,
+      "title": "Correct a tasking error",
+      "aspect": "Recognizing and recovering from errors",
+      "seconds": 120,
+      "goal": "Recover a natural recognition error you reported earlier, if one exists. Otherwise, the labeled example sent a sweep request for grid 4924 5183, but you intended 4924 5193. Send the correction below and check that the reply identifies the intended grid.",
+      "prompts": [
+        "Conduct an area sweep IVO grid 4924 5193."
+      ],
+      "hint": "Read the outgoing transcript and reply carefully. A new message can correct the requested grid. Typing is available through Chat."
+    },
+    {
+      "id": 7,
+      "title": "Interrupt for an incoming helicopter",
+      "aspect": "Interrupting and stopping voice",
+      "seconds": 210,
+      "goal": "Ask for the area sweep below. While its reply is playing, interrupt to request a temporary flying restriction around LZ Dodo for an incoming supply helicopter. Listen for the restriction reply and inspect the requested boundary. After it finishes, stop listening using the final phrase. Then report whether the microphone is active.",
+      "prompts": [
+        "SwarmControl, conduct an area sweep IVO grid 4924 5193.",
+        "SwarmControl, establish a temporary restricted flying area within 500 feet of LZ Dodo.",
+        "SwarmControl, stop listening."
+      ],
+      "hint": "Speak-only mode can be enabled under Prepare \u2192 Speech settings. Say SwarmControl during playback to interrupt; stop listening must release the microphone."
+    }
+  ],
+  "practicePrompt": "Hold position IVO grid 4917 5173."
 }

@@ -1,10 +1,14 @@
 /* BROWSER-003 / VOICE-001–005: actual local Vosk; no browser/cloud SpeechRecognition. */
 import {Model} from "vosk-browser";
-import {wake,localCommand,normalize,uid,LIMITS,playbackChunks} from "./core.js";
+import {wake,localCommand,normalize,uid,LIMITS} from "./core.js";
+
+import {RecordedSpeech} from "./recorded-speech.js";
+import {readoutSegments,SOUND_CHECK} from "./readout.js";
 
 export class BrowserVoice {
-  constructor({models,event,submit,draft,change,technical}) {
+  constructor({models,speech,tts,event,submit,draft,change,technical}) {
     Object.assign(this,{models,event,submit,draft,change,technical});
+    this.tts=tts||new RecordedSpeech(speech);
     this.enabled=false;this.state="Off";this.mode=null;this.generation=0;
     this.model=null;this.loadedId=null;this.stream=null;this.context=null;
     this.queue=[];this.played=new Set();this.playback=null;this.capture=null;
@@ -55,17 +59,7 @@ export class BrowserVoice {
     this.model=null;this.loadedId=null;
   }
   async chooseVoice(){
-    if(!("speechSynthesis" in window))throw Error("Spoken replies are unavailable in this browser.");
-    let voices=speechSynthesis.getVoices();
-    if(!voices.length){
-      await new Promise(resolve=>{const done=()=>{clearTimeout(timer);speechSynthesis.removeEventListener("voiceschanged",done);resolve();};
-        const timer=setTimeout(done,1800);speechSynthesis.addEventListener("voiceschanged",done);});
-      voices=speechSynthesis.getVoices();
-    }
-    const local=voices.filter(v=>v.localService&&/^en([_-]|$)/i.test(v.lang));
-    local.sort((a,b)=>Number(/^en-US$/i.test(b.lang))-Number(/^en-US$/i.test(a.lang))||a.name.localeCompare(b.name));
-    if(!local.length)throw Error("Install a local English system voice to test spoken replies. Typing remains available.");
-    this.ttsVoice=local[0];return this.ttsVoice;
+    this.ttsVoice=this.tts.metadata();return this.ttsVoice;
   }
   async openMicrophone(){
     if(!navigator.mediaDevices?.getUserMedia)throw Error("A microphone requires HTTPS or localhost.");
@@ -220,9 +214,8 @@ export class BrowserVoice {
     if(this.capture||this.playback||!this.enabled||!this.queue.length)return;
     this.playback=this.queue.shift();
     // Bounded chunks preserve every character, including whitespace and punctuation.
-    this.playback.chunks=playbackChunks(this.playback.text);
+    this.playback.chunks=readoutSegments(this.playback.text);
     this.playback.index=0;
-    this.event("playback_started",{messageId:this.playback.messageId});
     this.speakChunk();
   }
   speakChunk(){
@@ -231,22 +224,27 @@ export class BrowserVoice {
       this.event("playback_completed",{messageId:current.messageId});this.playback=null;
       this.update("Listening","Listening for SwarmControl");this.pump();return;
     }
-    const utterance=new SpeechSynthesisUtterance(current.chunks[current.index++]);
-    utterance.voice=this.ttsVoice;utterance.lang=this.ttsVoice.lang;utterance.rate=1;utterance.pitch=1;utterance.volume=1;
-    utterance.onend=()=>{if(this.playback===current)this.speakChunk();};
-    utterance.onerror=event=>{
-      if(this.playback!==current)return;
-      this.playback=null;this.event("playback_error",{error:event.error});
-      this.technical("Spoken reply could not finish: "+event.error);this.update("Listening","Listening for SwarmControl");
-    };
-    this.utterance=utterance;this.update("Reading","Reading reply · wake listening remains active");
-    speechSynthesis.speak(utterance);
+    this.update("Reading","Preparing Kokoro reply · wake listening remains active");
+    this.tts.play(current.chunks[current.index++],this.context,{
+      start:()=>{
+        if(this.playback!==current)return;
+        if(!current.started){current.started=true;this.event("playback_started",{messageId:current.messageId,engine:"Kokoro-82M",voice:"af_heart"});}
+        this.update("Reading","Reading reply · wake listening remains active");
+      },
+      end:()=>{if(this.playback===current)this.speakChunk();},
+      error:error=>{
+        if(this.playback!==current)return;
+        this.playback=null;this.event("playback_error",{error:error.message});
+        this.technical(error.message);this.update("Listening","Reply audio unavailable · text remains in chat");this.pump();
+      }
+    });
   }
   interrupt(){
     if(!this.playback)return;
-    this.event("playback_interrupted",{messageId:this.playback.messageId});
-    this.playback=null;speechSynthesis.cancel();
+    this.event("playback_interrupted",{messageId:this.playback.messageId,started:!!this.playback.started});
+    this.playback=null;this.tts.cancel();
   }
+
   async closeMicrophone(){
     this.recognizer?.remove();this.recognizer=null;
     if(this.node){this.node.port.onmessage=null;this.node.disconnect();this.node=null;}
@@ -263,16 +261,25 @@ export class BrowserVoice {
     if(this.model&&!this.model.ready)this.releaseModel();
     const wasActive=this.enabled||!!this.stream||!!this.capture;
     this.enabled=false;this.mode=null;this.capture=null;this.queue=[];
-    this.playback=null;if("speechSynthesis" in window)speechSynthesis.cancel();
+    this.playback=null;this.tts.cancel();
+    if(this.checkContext){await this.checkContext.close().catch(()=>{});this.checkContext=null;}
     const tracksEnded=await this.closeMicrophone();
     if(wasActive)this.event("voice_stopped",{reason,tracksEnded});
     this.update("Off",this.model?.ready?"Model ready · microphone off":"Microphone off");
     return tracksEnded;
   }
   async soundCheck(){
-    try{const voice=await this.chooseVoice();const u=new SpeechSynthesisUtterance("Sound check. You should hear this clearly.");
-      u.voice=voice;u.rate=1;speechSynthesis.speak(u);this.event("sound_check",{voice:voice.name});}
-    catch(error){this.technical(error.message);this.update("Unavailable",error.message);}
+    await this.stop("sound_check");
+    try{
+      const voice=await this.chooseVoice(),context=new AudioContext();this.checkContext=context;
+      await context.resume();
+      this.update("Off","Preparing Kokoro Heart sound check…");
+      this.tts.play(SOUND_CHECK,context,{
+        start:()=>{this.event("sound_check",{voice:voice.name,engine:voice.engine});this.update("Off","Playing Kokoro Heart sound check");},
+        end:()=>{context.close().catch(()=>{});if(this.checkContext===context)this.checkContext=null;this.event("sound_check_completed");this.update("Off","Kokoro Heart ready · microphone off");},
+        error:error=>{context.close().catch(()=>{});if(this.checkContext===context)this.checkContext=null;this.technical(error.message);this.update("Unavailable",error.message);}
+      });
+    }catch(error){this.technical(error.message);this.update("Unavailable",error.message);}
   }
   dispose(){clearInterval(this.timer);this.stop("page_closed");this.releaseModel();}
 }

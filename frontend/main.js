@@ -2,16 +2,17 @@ import {StudyEngine,initialState,clone,reportObject,reportText,reportCSV,csvCell
 import {BrowserVoice} from "./voice.js";
 import {header,welcome,studyPanel,application,modal,results,clock} from "./ui.js";
 
-const STORAGE="swarmcontrol-usability-v1";
+const STORAGE="swarmcontrol-usability-v1.1";
 const PHASES=["welcome","briefing","practice","exercise","rating","debrief","results","explore"];
 export default function mount(component){
   const root=component.parentElement.querySelector("#swarm-study");
   if(root.dataset.mounted)return;
   root.dataset.mounted="true";
   const protocol=component.data.protocol,models=component.data.models;
-  const ui={modal:null,modalError:"",message:"",resume:null,corrupt:null};
+  const ui={modal:null,modalError:"",message:"",resume:null,corrupt:null,previousCheckpoint:null};
   let stored=null;
   try {
+    ui.previousCheckpoint=localStorage.getItem("swarmcontrol-usability-v1");
     const raw=localStorage.getItem(STORAGE);
     if(raw){
       const parsed=JSON.parse(raw);
@@ -28,7 +29,7 @@ export default function mount(component){
   }
   let persistTimer=null,disposed=false,lastKeyLog=0,lastPage="",drag=null,held=null,heldFired=false;
   const voice=new BrowserVoice({
-    models,event:(type,details)=>{engine.log(type,details);save();},
+    models,speech:component.data.speech,event:(type,details)=>{engine.log(type,details);save();},
     submit:(text,metadata)=>{try{engine.submit(text,"speech",metadata);save();render();}catch(error){engine.technical(error.message);show(error.message);}},
     draft:text=>{
       if(ui.modal?.kind==="prompt-editor")ui.modal.editor.text=(ui.modal.editor.text+" "+text).trim();
@@ -103,7 +104,7 @@ export default function mount(component){
   function expectedAnswersPresent(){
     const f=engine.state.forms,id=engine.task.id;
     const required=id===2?["51","52","53"].flatMap(n=>["grid","battery","armed","position","status"].map(k=>"a"+n+"_"+k)):
-      id===3?["accepted","reply","review"]:id===5?["heardBattery","heardArmed","heardFreshness","confidence0","confidence1","confidence2","looked"]:
+      id===3?["accepted","reply","review"]:id===5?["heardGrid","heardGroup","heardExecution","confidence0","confidence1","confidence2","looked"]:
       id===7?["microphone"]:[];
     return required.every(k=>String(f[k]??"").trim().length>0);
   }
@@ -135,6 +136,8 @@ export default function mount(component){
           ui.resume=null;engine.log("checkpoint_resumed",{awayMs:gap});
           break;
         }
+        case "inspect-requests":open("requests");return;
+        case "inspect-request":engine.log("request_inspected",{key:node.dataset.id});open("request",{fixture:node.dataset.id});return;
         case "sound-check":await voice.soundCheck();break;
         case "mic-check":await voice.microphoneCheck();break;
         case "preload-model":case "load-model":await voice.load(engine.app.model);break;
@@ -249,6 +252,7 @@ export default function mount(component){
         }
         case "print-report":window.print();break;
         case "clear-study":open("clear-study");return;
+        case "download-previous":download("swarmcontrol-previous-study.json",ui.previousCheckpoint,"application/json");break;
         case "download-checkpoint":download("swarmcontrol-unreadable-checkpoint.txt",ui.corrupt,"text/plain");break;
         case "confirm-clear":
           await voice.stop("data_cleared");voice.releaseModel();

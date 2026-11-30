@@ -10,7 +10,7 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 FILES=["streamlit_app.py","protocol.json","requirements.txt","package.json","package-lock.json",
        ".gitignore","README.md","THIRD_PARTY.md","VERIFICATION.md",".streamlit/config.toml"]
-DIRECTORIES=["frontend","model_parts","static/fonts","static/licenses","scripts","tests"]
+DIRECTORIES=["frontend","model_parts","static/fonts","static/licenses","static/speech","scripts","tests"]
 
 
 def main():
@@ -38,7 +38,7 @@ def main():
                 raise ValueError("Private path/material marker in release source: "+str(relative))
         manifest.append({"path":str(relative),"bytes":len(data),
                          "sha256":hashlib.sha256(data).hexdigest()})
-    (destination/"release-manifest.json").write_text(json.dumps({"version":"1.0.0","files":manifest},indent=2)+"\n")
+    (destination/"release-manifest.json").write_text(json.dumps({"version":json.loads((ROOT/"protocol.json").read_text())["version"],"files":manifest},indent=2)+"\n")
     archive=release / "swarmcontrol-usability.zip"
     with zipfile.ZipFile(archive,"w",compression=zipfile.ZIP_DEFLATED,compresslevel=1) as package:
         for path in sorted(destination.rglob("*")):

@@ -1,5 +1,6 @@
 /* BROWSER-001–006; UI-030–034, PRM-001/002, MSG-004/009.
  * Pure deterministic study/domain state. No DOM, network, microphone or storage. */
+import {taskingFixture} from "./tasking.js";
 export const LIMITS = Object.freeze({text:16384, title:120, prompts:100, messages:100, events:5000});
 export const clone = value => JSON.parse(JSON.stringify(value));
 export const uid = () => globalThis.crypto.randomUUID();
@@ -27,6 +28,8 @@ export function normalize(text) {
     .replace(/[^a-z0-9\s]/g," ").replace(/\s+/g," ").trim();
 }
 export function route(text) {
+  const tasking=taskingFixture(text);
+  if(tasking)return {intent:tasking.intent,id:tasking.id};
   const normalized=normalize(text);
   const match=normalized.match(/\buav\s*(\d+)\b/);
   let intent=null;
@@ -47,11 +50,13 @@ export function localCommand(text) {
   return s==="stop listening" ? "stop" : s==="cancel message" ? "cancel" : null;
 }
 export function fixtureReply(protocol, text, practice=false) {
+  const tasking=taskingFixture(text);
+  if(tasking)return tasking.reply;
   const {intent,id}=route(text);
   if(!intent) return "Prompt not recognized in this study. Please retry.";
   const fleet=practice?[protocol.practiceAircraft]:protocol.aircraft;
   const aircraft=id?fleet.filter(a=>a.id===id):fleet;
-  if(!aircraft.length) return "UAV "+id+" is unavailable in this study snapshot.";
+  if(!aircraft.length) return "The requested UAV is unavailable in this study snapshot.";
   return aircraft.map(a=>{
     const age=a.statusFreshness==="unavailable" ? "Flight status is unavailable." :
       "Flight status is "+a.statusFreshness+", "+a.statusAge+" seconds old.";
@@ -117,11 +122,11 @@ export class StudyEngine {
       const pending=this.state.naturalErrors.find(e=>e.mismatch);
       if(pending) this.state.recovery={kind:"natural",expected:pending.expected,started:pending.detectedAt,errorId:pending.id};
       else {
-        this.state.recovery={kind:"injected",expected:{intent:"battery",id:"51"},started:this.now};
-        this.app.chat.push({id:uid(),text:"Show battery for UAV 52.",source:"example",status:"answered",
-          reply:fixtureReply(this.protocol,"Show battery for UAV 52."),createdAt:this.now,
+        this.state.recovery={kind:"injected",expected:{intent:"sweep",id:"49245193"},started:this.now};
+        this.app.chat.push({id:uid(),text:"Conduct an area sweep IVO grid 4924 5183.",source:"example",status:"answered",
+          reply:fixtureReply(this.protocol,"Conduct an area sweep IVO grid 4924 5183."),createdAt:this.now,
           example:true,generation:this.app.generation});
-        this.log("example_inserted",{clearlyLabeled:true,intended:"Show battery for UAV 51."});
+        this.log("example_inserted",{clearlyLabeled:true,intended:"Conduct an area sweep IVO grid 4924 5193."});
       }
     }
   }
@@ -209,8 +214,9 @@ export class StudyEngine {
   markError(id) {
     const m=this.app.chat.find(m=>m.id===id);
     if(!m||m.source!=="speech")return;
-    const expected=this.active&&this.task.id===5?{intent:"status",id:"54"}:
-      this.active&&this.task.id===7?{intent:"battery",id:"51"}:null;
+    if(!this.active||m.createdAt<this.state.taskStarted)return;
+    const expected=this.active&&this.task.id===5?{intent:"sweep",id:"49325201"}:
+      this.active&&this.task.id===7?route(this.task.prompts[Math.min(1,this.app.chat.filter(c=>c.source==="speech"&&c.createdAt>=this.state.taskStarted).indexOf(m))].replace(/^SwarmControl, /,"")):null;
     if(!expected)return;
     const parsed=route(m.text),mismatch=parsed.intent!==expected.intent||parsed.id!==expected.id;
     if(this.state.naturalErrors.some(e=>e.messageId===id))return;
@@ -280,7 +286,9 @@ export function scoreTask(id,form,events,state,protocol) {
       check("UAV "+aircraft.id+" flight status freshness",form[key+"status"]===aircraft.statusFreshness);
     }
   } else if(id===3){
-    check("Submitted fleet status query",submitted.some(e=>{const r=route(e.text);return r.intent==="status"&&!r.id&&answeredIds.has(e.messageId);}));
+    check("Area sweep request answered for the intended grid",submitted.some(e=>{const r=route(e.text);return r.intent==="sweep"&&r.id==="49245193"&&answeredIds.has(e.messageId);}));
+    check("Inspected the requested sweep location",events.some(e=>e.type==="request_inspected"&&e.key==="sweep"));
+    check("Checked Review for task records",events.some(e=>e.type==="navigation"&&e.workspace==="Review"));
     check("Accepted means request received",form.accepted==="receipt");
     check("Reply supplies information",form.reply==="information");
     check("Unavailable Review cannot prove completion",form.review==="unavailable");
@@ -290,7 +298,7 @@ export function scoreTask(id,form,events,state,protocol) {
       check("Saved "+expected.title,state.app.prompts.some(p=>p.title===expected.title&&p.text===expected.text));
       check("Reopened "+expected.title,events.some(e=>e.type==="prompt_viewed"&&e.title===expected.title&&e.text===expected.text));
     }
-    const correct=submitted.filter(e=>e.source==="saved"&&e.text==="Show battery for UAV 51."&&e.allSaved);
+    const correct=submitted.filter(e=>e.source==="saved"&&e.text===protocol.savedPrompts[0].text&&e.allSaved);
     check("Sent intended saved prompt",correct.some(e=>answeredIds.has(e.messageId)));
     metrics.accidentalSends=submitted.filter(e=>!correct.includes(e)).length;
     check("Zero accidental sends",metrics.accidentalSends===0);
@@ -299,18 +307,18 @@ export function scoreTask(id,form,events,state,protocol) {
     const first=speech[0],r=first?route(first.text):{};
     const enable=first?[...events].reverse().find(e=>e.type==="voice_enabled"&&e.at<=first.at):null;
     const interactions=first&&enable?events.filter(e=>["app_interaction","handsfree_interaction"].includes(e.type)&&e.at>enable.at&&e.at<first.at):[];
-    metrics.firstAttemptCorrect=!!first&&r.intent==="status"&&r.id==="54"&&answeredIds.has(first.messageId);
+    metrics.firstAttemptCorrect=!!first&&r.intent==="sweep"&&r.id==="49325201"&&answeredIds.has(first.messageId);
     metrics.submissionDelayMs=first?.metadata?.submissionDelayMs??null;
     metrics.handsFree=!!enable&&interactions.length===0;
-    check("First voice submission requested UAV 54 status",metrics.firstAttemptCorrect);
+    check("First voice submission requested the eastern sweep",metrics.firstAttemptCorrect);
     check("No app mouse/keyboard input after enablement",metrics.handsFree);
-    metrics.recallFacts=[Number(form.heardBattery)===64,form.heardArmed==="disarmed",form.heardFreshness==="stale"];
-    metrics.recallAnsweredCount=["heardBattery","heardArmed","heardFreshness"].filter(k=>String(form[k]??"").trim()).length;
+    metrics.recallFacts=[cleanGrid(form.heardGrid)==="49325201",String(form.heardGroup).trim()==="2",form.heardExecution==="unconfirmed"];
+    metrics.recallAnsweredCount=["heardGrid","heardGroup","heardExecution"].filter(k=>String(form[k]??"").trim()).length;
     metrics.confidentErrors=metrics.recallFacts.filter((ok,i)=>!ok&&form["confidence"+i]==="high").length;
     metrics.lookedAtScreen=form.looked==="yes";
     metrics.readoutStarted=events.some(e=>e.type==="playback_started"&&e.messageId===first?.messageId);
     metrics.recallEligible=metrics.readoutStarted&&form.looked==="no";
-    check("Recalled battery",metrics.recallFacts[0]);check("Recalled arming",metrics.recallFacts[1]);check("Recalled stated uncertainty",metrics.recallFacts[2]);
+    check("Recalled requested grid",metrics.recallFacts[0]);check("Recalled requested subswarm",metrics.recallFacts[1]);check("Recalled stated uncertainty",metrics.recallFacts[2]);
     check("Listened without looking (self-report)",metrics.recallEligible);
   } else if(id===6){
     const recovery=state.recovery;
@@ -321,8 +329,8 @@ export function scoreTask(id,form,events,state,protocol) {
     check("Obtained intended information",!!query||!!naturalRecovered);
     metrics.recoveryMs=query?events.find(e=>e.type==="reply_received"&&e.messageId===query.messageId).at-recovery.started:naturalRecovered?.recoveryMs??null;
   } else if(id===7){
-    check("Interrupted actual playback",events.some(e=>e.type==="playback_interrupted"));
-    check("New spoken battery query answered",submitted.some(e=>{const r=route(e.text);return e.source==="speech"&&r.intent==="battery"&&r.id==="51"&&answeredIds.has(e.messageId);}));
+    check("Interrupted actual playback",events.some(e=>e.type==="playback_interrupted"&&e.started===true));
+    check("New spoken LZ restriction request answered",submitted.some(e=>{const r=route(e.text);return e.source==="speech"&&r.intent==="restriction"&&r.id==="dodo"&&answeredIds.has(e.messageId);}));
     metrics.spokenStop=events.some(e=>e.type==="voice_stopped"&&e.reason==="spoken_stop"&&e.tracksEnded===true);
     check("Spoken Stop released microphone tracks",metrics.spokenStop);
     check("Correctly identified microphone inactive",form.microphone==="inactive");

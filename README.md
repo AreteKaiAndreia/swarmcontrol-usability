@@ -70,14 +70,15 @@ timeout retain unsuccessful attempts.
 
 | Exercise | Budget | Exact messages / required activity |
 |---|---:|---|
-| Practice | 3 min | Find UAV 99; `Show battery for UAV 99.`; optionally try wake input. Practice is cleared. |
-| 1 — Controls | 90 s | Find UAV 51 details, then return to Task. |
-| 2 — Awareness | 180 s | Report grid, battery, arming and independent position/status freshness for UAV 51, 52 and 53. |
-| 3 — Feedback | 120 s | `Show fleet status.` Explain accepted, reply and unavailable Review. |
-| 4 — Prompts | 240 s | Save/reopen Fleet status → `Show fleet status.`; Battery status → `Show battery for UAV 51.`; Arming status → `Show throttle-arming status for UAV 51.` Then send Battery status. |
-| 5 — Voice + recall | 180 s | `SwarmControl, show status for UAV 54.` Report three requested facts and confidence without viewing the app during playback. |
-| 6 — Recovery | 120 s | Correct a reported natural recognition error; otherwise use the labeled UAV 52/51 example and query `Show battery for UAV 51.` |
-| 7 — Interrupt + Stop | 210 s | `SwarmControl, show fleet status.` Interrupt with `SwarmControl, show battery for UAV 51.` Finish with `SwarmControl, stop listening.` State whether the microphone is active. |
+| Practice | 3 min | Find UAV 99; `Hold position IVO grid 4917 5173.`; optionally try the same request after “SwarmControl.” |
+| 1 — Controls | 90 s | Before tasking, inspect UAV 51 and return to Task. |
+| 2 — Commander update | 180 s | Before a sweep, report grid, battery, arming and independent freshness for UAV 51, 52 and 53. |
+| 3 — Area tasking | 120 s | `Conduct an area sweep IVO grid 4924 5193.` Inspect the requested location, reply, delivery and Review; explain what is confirmed. |
+| 4 — Preplanned missions | 240 s | Save/reopen Sweep North → `Conduct an area sweep IVO grid 4924 5193.`; Hold West → `Hold position IVO grid 4908 5180.`; Return to user → `Return to my location.` Send only Sweep North. |
+| 5 — Retask + recall | 180 s | `SwarmControl, conduct an area sweep IVO grid 4932 5201.` Recall requested grid, subswarm and execution uncertainty without viewing the app. |
+| 6 — Grid recovery | 120 s | Recover a natural error, or correct the labeled 4924 5183 example with `Conduct an area sweep IVO grid 4924 5193.` |
+| 7 — Helicopter restriction | 210 s | `SwarmControl, conduct an area sweep IVO grid 4924 5193.` Interrupt with `SwarmControl, establish a temporary restricted flying area within 500 feet of LZ Dodo.` Finish with `SwarmControl, stop listening.` |
+
 
 Each exercise ends with the same 1–7 ease rating. The debrief asks about confusion,
 trust/uncertainty, voice preferences and the most important improvement.
@@ -85,7 +86,7 @@ trust/uncertainty, voice preferences and the most important improvement.
 ### Specification mapping
 
 These are the original **planning estimates for five operators**, not observed
-baselines for general participants. Group goals are provisional.
+baselines for general participants. Group goals are provisional. Version 1.1 changes task context and spoken recall facts; do not pool its results with the status-only version 1.0.
 
 | Aspect | Original estimated current | Proposed goal |
 |---|---|---|
@@ -109,6 +110,7 @@ These observations do not establish Android field, endurance or ASR accuracy res
 - Prepare / Task / Monitor / Review mirror the current Android information structure.
 - Task includes popup composition, immutable review, expanded conversation and the
   saved prompt library. Saving never sends; confirmation sends exact text.
+- Tasking replies mark requested grids and the requested 500-foot LZ boundary on the schematic map. Markers are not execution, coverage or activation evidence. Aircraft never move.
 - Map selection, pan, zoom, focus, layers and inspection use the same frozen
   aircraft facts as Monitor and replies.
 - Monitor retains fleet/group navigation, collapsed rosters and read-only details.
@@ -120,8 +122,7 @@ These observations do not establish Android field, endurance or ASR accuracy res
   never replays. Native USB/TLS, Android services/lock-screen behavior and unrelated
   ATAK tools are outside this browser version.
 
-The finite grammar supports fleet/aircraft status, battery, position/location and
-arming queries. Spoken numbers and punctuation are normalized for matching without
+The finite grammar supports the exact fictional tasking requests in `frontend/tasking.js`, plus fleet/aircraft status, battery, position/location and arming queries. IVO / in the vicinity of, digit-by-digit grids, LZ / landing zone and five hundred / 500 normalize to the same fixtures. Unknown grids or changed radii are not silently accepted. Spoken numbers and punctuation are normalized for matching without
 changing stored submissions. Unsupported wording gets a fixed reply. Acceptance is
 due after 300 ms and replies after 1.5 seconds; actual delivery timing is logged.
 
@@ -138,11 +139,25 @@ of silence. Wake-only capture expires after ten seconds. Capture is bounded to
 120 seconds and 16,384 characters. Partials never send. Exact local phrases
 `SwarmControl cancel message` and `SwarmControl stop listening` cancel/stop.
 
-New reply bodies are read once in arrival order using a local English system
-voice, with no source prefix. Word-boundary chunks preserve the text. Playback
-waits during capture. Wake interruption stops playback while chat retains the
-whole reply. Echo cancellation is requested; exact playback echo is suppressed.
-Physical speaker/headset reliability requires pilot evidence.
+New reply bodies are read once in arrival order with **Kokoro-82M v1.0,
+Heart (`af_heart`), American English**, replacing browser/system TTS. The model
+weights are Apache-2.0. The model author's voice reference grades Heart A:
+https://huggingface.co/hexgrad/Kokoro-82M/blob/main/VOICES.md . Voice preferences
+remain subjective; this grade is not our own participant evaluation.
+
+Because every reply is predetermined, `scripts/generate_speech.py` generates the
+74 reply segments locally in advance. About 8.5 MB of MP3 audio is served by the
+same Streamlit app. Participants need no TTS download, GPU, system voice, API or
+extra account. No participant text is sent for synthesis. `static/speech/manifest.json`
+records the pinned public model revision, hashes, exact source text and spoken
+rendering. Grid digits are pronounced individually; no introduction is added.
+Browser playback verifies clip hashes before decoding and never falls back to a
+system or cloud voice. Missing/corrupt clips cause a visible technical issue.
+
+Playback waits during capture. Wake interruption cancels active audio and pending
+fetches; obsolete audio cannot start afterward. Chat retains the whole reply.
+Echo cancellation is requested; exact playback echo is suppressed. Physical
+speaker/headset reliability and perceived quality require human pilot evidence.
 
 Popup dictation and Hey Swarm listening fill drafts only. A short microphone tap
 starts dictation; a 500 ms hold provides push-to-talk. Stop closes microphone
@@ -153,6 +168,8 @@ tracks. A hidden/closed tab stops capture and requires explicit re-enable.
 The checkpoint contains anonymous session ID, profile, task events, submitted
 text/transcripts, answers, ratings, comments and app state. Browser storage is
 disclosed before explicit agreement. No participant-content callback goes to Python.
+
+Version 1.1 uses a separate browser checkpoint so old exercises are not resumed under new scoring; a previous version’s checkpoint can be downloaded from setup and is not erased.
 
 Reload presents Resume instead of restarting audio. Affected timing is flagged;
 pending messages become uncertain and never replay. Corrupt checkpoints are

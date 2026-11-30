@@ -26,6 +26,7 @@ def assets(manifest_text: str):
 
 try:
     catalog = assets((ROOT / "model_parts/manifest.json").read_text())
+    speech = json.loads((ROOT / "static/speech/manifest.json").read_text())
     protocol = json.loads((ROOT / "protocol.json").read_text())
     study = st.components.v2.component(
         "swarmcontrol_study",
@@ -33,7 +34,7 @@ try:
         css=(ROOT / "frontend/study.css").read_text(),
         js=(ROOT / "frontend/study.bundle.js").read_text(),
     )
-    study(key="swarmcontrol-study-v1", data={"protocol": protocol, "models": catalog},
+    study(key="swarmcontrol-study-v1", data={"protocol": protocol, "models": catalog, "speech": speech},
           height="content")
 except (OSError, ValueError) as exc:
     st.error("The study assets could not be loaded. Your browser checkpoint has not been changed.")

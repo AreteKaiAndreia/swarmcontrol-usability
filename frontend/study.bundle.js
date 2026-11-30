@@ -678,6 +678,103 @@ var require_vosk = __commonJS({
   }
 });
 
+// frontend/tasking.js
+var TASKING = Object.freeze([
+  {
+    key: "practice",
+    intent: "hold",
+    id: "49175173",
+    text: "Hold position IVO grid 4917 5173.",
+    reply: "Hold request received for training grid 4917 5173. Execution is not confirmed; task reporting is unavailable.",
+    x: 390,
+    y: 540,
+    kind: "point",
+    label: "Requested hold \xB7 4917 5173"
+  },
+  {
+    key: "sweep",
+    intent: "sweep",
+    id: "49245193",
+    text: "Conduct an area sweep IVO grid 4924 5193.",
+    reply: "Area sweep request received for training grid 4924 5193. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+    x: 460,
+    y: 340,
+    kind: "area",
+    label: "Requested sweep \xB7 4924 5193"
+  },
+  {
+    key: "east",
+    intent: "sweep",
+    id: "49325201",
+    text: "Conduct an area sweep IVO grid 4932 5201.",
+    reply: "Area sweep request received for training grid 4932 5201. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+    x: 540,
+    y: 260,
+    kind: "area",
+    label: "Requested sweep \xB7 4932 5201"
+  },
+  {
+    key: "wrong-grid",
+    intent: "sweep",
+    id: "49245183",
+    text: "Conduct an area sweep IVO grid 4924 5183.",
+    reply: "Area sweep request received for training grid 4924 5183. Subswarm 2 is the requested group. Execution is not confirmed; task reporting is unavailable.",
+    x: 460,
+    y: 440,
+    kind: "area",
+    label: "Requested sweep \xB7 4924 5183"
+  },
+  {
+    key: "hold",
+    intent: "hold",
+    id: "49085180",
+    text: "Hold position IVO grid 4908 5180.",
+    reply: "Hold request received for training grid 4908 5180. Execution is not confirmed; task reporting is unavailable.",
+    x: 300,
+    y: 470,
+    kind: "point",
+    label: "Requested hold \xB7 4908 5180"
+  },
+  {
+    key: "return",
+    intent: "return",
+    id: "user",
+    text: "Return to my location.",
+    reply: "Return request received for your training location at grid 4917 5173. Execution is not confirmed; task reporting is unavailable.",
+    x: 390,
+    y: 540,
+    kind: "point",
+    label: "Requested return \xB7 User"
+  },
+  {
+    key: "restriction",
+    intent: "restriction",
+    id: "dodo",
+    text: "Establish a temporary restricted flying area within 500 feet of LZ Dodo.",
+    reply: "Temporary restriction request received for a 500-foot radius around LZ Dodo. Activation is not confirmed; task reporting is unavailable. The map shows the requested boundary only.",
+    x: 620,
+    y: 470,
+    kind: "restriction",
+    label: "Requested restriction \xB7 500 ft"
+  }
+]);
+function taskingKey(text) {
+  const digits = { zero: "0", oh: "0", one: "1", two: "2", three: "3", four: "4", five: "5", six: "6", seven: "7", eight: "8", nine: "9" };
+  return String(text).toLowerCase().replace(/\bi\s*v\s*o\b/g, "in vicinity of").replace(/\bin the vicinity of\b/g, "in vicinity of").replace(/\blanding zone\b|\bl\s*z\b/g, "lz").replace(/\bfive hundred\b/g, "500").replace(/\b(zero|oh|one|two|three|four|five|six|seven|eight|nine)\b/g, (m) => digits[m]).replace(/[^a-z0-9\s]/g, " ").replace(/(?<=\d)\s+(?=\d)/g, "").replace(/\s+/g, " ").trim();
+}
+function taskingFixture(text) {
+  const key = taskingKey(text);
+  return TASKING.find((f) => taskingKey(f.text) === key) || null;
+}
+function requestedOverlays(chat) {
+  const lastByKind = /* @__PURE__ */ new Map();
+  for (const m of chat) {
+    const f = m.status === "answered" && !m.example ? taskingFixture(m.text) : null;
+    if (f) lastByKind.set(f.kind, f);
+  }
+  return [...lastByKind.values()];
+}
+
 // frontend/core.js
 var LIMITS = Object.freeze({ text: 16384, title: 120, prompts: 100, messages: 100, events: 5e3 });
 var clone = (value) => JSON.parse(JSON.stringify(value));
@@ -706,6 +803,8 @@ function normalize(text) {
   return String(text).toLowerCase().replace(/\bu\s*a\s*v\b/g, "uav").replace(/\bfifty[\s-]+(one|two|three|four)\b/g, (_, n) => ({ one: "51", two: "52", three: "53", four: "54" })[n]).replace(/\bfive\s+(one|two|three|four)\b/g, (_, n) => ({ one: "51", two: "52", three: "53", four: "54" })[n]).replace(/\bninety[\s-]+nine\b/g, "99").replace(/\b(one|two|three|four)\b/g, (_, n) => ({ one: "1", two: "2", three: "3", four: "4" })[n]).replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
 }
 function route(text) {
+  const tasking = taskingFixture(text);
+  if (tasking) return { intent: tasking.intent, id: tasking.id };
   const normalized = normalize(text);
   const match = normalized.match(/\buav\s*(\d+)\b/);
   let intent = null;
@@ -726,11 +825,13 @@ function localCommand(text) {
   return s === "stop listening" ? "stop" : s === "cancel message" ? "cancel" : null;
 }
 function fixtureReply(protocol, text, practice = false) {
+  const tasking = taskingFixture(text);
+  if (tasking) return tasking.reply;
   const { intent, id } = route(text);
   if (!intent) return "Prompt not recognized in this study. Please retry.";
   const fleet = practice ? [protocol.practiceAircraft] : protocol.aircraft;
   const aircraft = id ? fleet.filter((a) => a.id === id) : fleet;
-  if (!aircraft.length) return "UAV " + id + " is unavailable in this study snapshot.";
+  if (!aircraft.length) return "The requested UAV is unavailable in this study snapshot.";
   return aircraft.map((a) => {
     const age = a.statusFreshness === "unavailable" ? "Flight status is unavailable." : "Flight status is " + a.statusFreshness + ", " + a.statusAge + " seconds old.";
     const battery = a.battery === null ? "battery unavailable" : "battery " + a.battery + " percent";
@@ -853,18 +954,18 @@ var StudyEngine = class {
       const pending = this.state.naturalErrors.find((e2) => e2.mismatch);
       if (pending) this.state.recovery = { kind: "natural", expected: pending.expected, started: pending.detectedAt, errorId: pending.id };
       else {
-        this.state.recovery = { kind: "injected", expected: { intent: "battery", id: "51" }, started: this.now };
+        this.state.recovery = { kind: "injected", expected: { intent: "sweep", id: "49245193" }, started: this.now };
         this.app.chat.push({
           id: uid(),
-          text: "Show battery for UAV 52.",
+          text: "Conduct an area sweep IVO grid 4924 5183.",
           source: "example",
           status: "answered",
-          reply: fixtureReply(this.protocol, "Show battery for UAV 52."),
+          reply: fixtureReply(this.protocol, "Conduct an area sweep IVO grid 4924 5183."),
           createdAt: this.now,
           example: true,
           generation: this.app.generation
         });
-        this.log("example_inserted", { clearlyLabeled: true, intended: "Show battery for UAV 51." });
+        this.log("example_inserted", { clearlyLabeled: true, intended: "Conduct an area sweep IVO grid 4924 5193." });
       }
     }
   }
@@ -987,7 +1088,8 @@ var StudyEngine = class {
   markError(id) {
     const m = this.app.chat.find((m2) => m2.id === id);
     if (!m || m.source !== "speech") return;
-    const expected = this.active && this.task.id === 5 ? { intent: "status", id: "54" } : this.active && this.task.id === 7 ? { intent: "battery", id: "51" } : null;
+    if (!this.active || m.createdAt < this.state.taskStarted) return;
+    const expected = this.active && this.task.id === 5 ? { intent: "sweep", id: "49325201" } : this.active && this.task.id === 7 ? route(this.task.prompts[Math.min(1, this.app.chat.filter((c) => c.source === "speech" && c.createdAt >= this.state.taskStarted).indexOf(m))].replace(/^SwarmControl, /, "")) : null;
     if (!expected) return;
     const parsed = route(m.text), mismatch = parsed.intent !== expected.intent || parsed.id !== expected.id;
     if (this.state.naturalErrors.some((e2) => e2.messageId === id)) return;
@@ -1093,10 +1195,12 @@ function scoreTask(id, form, events, state, protocol) {
       check("UAV " + aircraft.id + " flight status freshness", form[key + "status"] === aircraft.statusFreshness);
     }
   } else if (id === 3) {
-    check("Submitted fleet status query", submitted.some((e2) => {
+    check("Area sweep request answered for the intended grid", submitted.some((e2) => {
       const r = route(e2.text);
-      return r.intent === "status" && !r.id && answeredIds.has(e2.messageId);
+      return r.intent === "sweep" && r.id === "49245193" && answeredIds.has(e2.messageId);
     }));
+    check("Inspected the requested sweep location", events.some((e2) => e2.type === "request_inspected" && e2.key === "sweep"));
+    check("Checked Review for task records", events.some((e2) => e2.type === "navigation" && e2.workspace === "Review"));
     check("Accepted means request received", form.accepted === "receipt");
     check("Reply supplies information", form.reply === "information");
     check("Unavailable Review cannot prove completion", form.review === "unavailable");
@@ -1106,7 +1210,7 @@ function scoreTask(id, form, events, state, protocol) {
       check("Saved " + expected.title, state.app.prompts.some((p) => p.title === expected.title && p.text === expected.text));
       check("Reopened " + expected.title, events.some((e2) => e2.type === "prompt_viewed" && e2.title === expected.title && e2.text === expected.text));
     }
-    const correct = submitted.filter((e2) => e2.source === "saved" && e2.text === "Show battery for UAV 51." && e2.allSaved);
+    const correct = submitted.filter((e2) => e2.source === "saved" && e2.text === protocol.savedPrompts[0].text && e2.allSaved);
     check("Sent intended saved prompt", correct.some((e2) => answeredIds.has(e2.messageId)));
     metrics.accidentalSends = submitted.filter((e2) => !correct.includes(e2)).length;
     check("Zero accidental sends", metrics.accidentalSends === 0);
@@ -1115,19 +1219,19 @@ function scoreTask(id, form, events, state, protocol) {
     const first = speech[0], r = first ? route(first.text) : {};
     const enable = first ? [...events].reverse().find((e2) => e2.type === "voice_enabled" && e2.at <= first.at) : null;
     const interactions = first && enable ? events.filter((e2) => ["app_interaction", "handsfree_interaction"].includes(e2.type) && e2.at > enable.at && e2.at < first.at) : [];
-    metrics.firstAttemptCorrect = !!first && r.intent === "status" && r.id === "54" && answeredIds.has(first.messageId);
+    metrics.firstAttemptCorrect = !!first && r.intent === "sweep" && r.id === "49325201" && answeredIds.has(first.messageId);
     metrics.submissionDelayMs = first?.metadata?.submissionDelayMs ?? null;
     metrics.handsFree = !!enable && interactions.length === 0;
-    check("First voice submission requested UAV 54 status", metrics.firstAttemptCorrect);
+    check("First voice submission requested the eastern sweep", metrics.firstAttemptCorrect);
     check("No app mouse/keyboard input after enablement", metrics.handsFree);
-    metrics.recallFacts = [Number(form.heardBattery) === 64, form.heardArmed === "disarmed", form.heardFreshness === "stale"];
-    metrics.recallAnsweredCount = ["heardBattery", "heardArmed", "heardFreshness"].filter((k) => String(form[k] ?? "").trim()).length;
+    metrics.recallFacts = [cleanGrid(form.heardGrid) === "49325201", String(form.heardGroup).trim() === "2", form.heardExecution === "unconfirmed"];
+    metrics.recallAnsweredCount = ["heardGrid", "heardGroup", "heardExecution"].filter((k) => String(form[k] ?? "").trim()).length;
     metrics.confidentErrors = metrics.recallFacts.filter((ok, i) => !ok && form["confidence" + i] === "high").length;
     metrics.lookedAtScreen = form.looked === "yes";
     metrics.readoutStarted = events.some((e2) => e2.type === "playback_started" && e2.messageId === first?.messageId);
     metrics.recallEligible = metrics.readoutStarted && form.looked === "no";
-    check("Recalled battery", metrics.recallFacts[0]);
-    check("Recalled arming", metrics.recallFacts[1]);
+    check("Recalled requested grid", metrics.recallFacts[0]);
+    check("Recalled requested subswarm", metrics.recallFacts[1]);
     check("Recalled stated uncertainty", metrics.recallFacts[2]);
     check("Listened without looking (self-report)", metrics.recallEligible);
   } else if (id === 6) {
@@ -1142,10 +1246,10 @@ function scoreTask(id, form, events, state, protocol) {
     check("Obtained intended information", !!query || !!naturalRecovered);
     metrics.recoveryMs = query ? events.find((e2) => e2.type === "reply_received" && e2.messageId === query.messageId).at - recovery.started : naturalRecovered?.recoveryMs ?? null;
   } else if (id === 7) {
-    check("Interrupted actual playback", events.some((e2) => e2.type === "playback_interrupted"));
-    check("New spoken battery query answered", submitted.some((e2) => {
+    check("Interrupted actual playback", events.some((e2) => e2.type === "playback_interrupted" && e2.started === true));
+    check("New spoken LZ restriction request answered", submitted.some((e2) => {
       const r = route(e2.text);
-      return e2.source === "speech" && r.intent === "battery" && r.id === "51" && answeredIds.has(e2.messageId);
+      return e2.source === "speech" && r.intent === "restriction" && r.id === "dodo" && answeredIds.has(e2.messageId);
     }));
     metrics.spokenStop = events.some((e2) => e2.type === "voice_stopped" && e2.reason === "spoken_stop" && e2.tracksEnded === true);
     check("Spoken Stop released microphone tracks", metrics.spokenStop);
@@ -1237,9 +1341,96 @@ function reportText(report) {
 
 // frontend/voice.js
 var import_vosk_browser = __toESM(require_vosk(), 1);
+
+// frontend/recorded-speech.js
+var RecordedSpeech = class {
+  constructor(catalog) {
+    this.catalog = catalog;
+    this.buffers = /* @__PURE__ */ new Map();
+    this.job = null;
+  }
+  metadata() {
+    if (this.catalog?.model !== "hexgrad/Kokoro-82M" || this.catalog?.voice !== "af_heart" || !Array.isArray(this.catalog?.clips))
+      throw Error("Kokoro reply audio is unavailable. Reload the study and retry.");
+    return { name: "Kokoro Heart \xB7 v1.0", lang: "en-US", engine: "Kokoro-82M", voice: "af_heart" };
+  }
+  async buffer(text, context, signal) {
+    this.metadata();
+    const clip = this.catalog.clips.find((c) => c.text === text);
+    if (!clip) throw Error("No Kokoro recording matches this reply. The full text remains in chat.");
+    if (this.buffers.has(clip.sha256)) return this.buffers.get(clip.sha256);
+    const url = new URL(clip.url, window.location.href);
+    if (url.origin !== window.location.origin) throw Error("Reply audio must come from this study.");
+    const response = await fetch(url, { cache: "force-cache", signal });
+    if (!response.ok) throw Error("Reply audio download failed (" + response.status + ").");
+    const bytes = await response.arrayBuffer();
+    const digest = await crypto.subtle.digest("SHA-256", bytes);
+    const hash = Array.from(new Uint8Array(digest), (n) => n.toString(16).padStart(2, "0")).join("");
+    if (hash !== clip.sha256) throw Error("Reply audio integrity check failed. Reload the study and retry.");
+    if (signal?.aborted) throw new DOMException("Playback cancelled.", "AbortError");
+    const decoded = await context.decodeAudioData(bytes);
+    this.buffers.set(hash, decoded);
+    return decoded;
+  }
+  play(text, context, { start, end, error }) {
+    this.cancel();
+    const job = { cancelled: false, source: null, abort: new AbortController() };
+    this.job = job;
+    void (async () => {
+      try {
+        const buffer = await this.buffer(text, context, job.abort.signal);
+        if (job.cancelled || this.job !== job || context.state === "closed") return;
+        await context.resume();
+        if (job.cancelled || this.job !== job) return;
+        const source = context.createBufferSource();
+        job.source = source;
+        source.buffer = buffer;
+        source.connect(context.destination);
+        source.onended = () => {
+          source.disconnect();
+          if (!job.cancelled && this.job === job) {
+            this.job = null;
+            end();
+          }
+        };
+        source.start();
+        start();
+      } catch (exc) {
+        if (!job.cancelled && this.job === job) {
+          this.job = null;
+          error(exc);
+        }
+      }
+    })();
+  }
+  cancel() {
+    const job = this.job;
+    this.job = null;
+    if (!job) return;
+    job.cancelled = true;
+    job.abort.abort();
+    if (job.source) {
+      job.source.onended = null;
+      try {
+        job.source.stop();
+        job.source.disconnect();
+      } catch {
+      }
+    }
+  }
+};
+
+// frontend/readout.js
+var SOUND_CHECK = "Sound check. You should hear this clearly.";
+function readoutSegments(text) {
+  return String(text).match(/[^\n]+(?:\n+|$)/g)?.flatMap((p) => playbackChunks(p, 360)) || [];
+}
+
+// frontend/voice.js
 var BrowserVoice = class {
-  constructor({ models, event, submit, draft, change, technical }) {
+  constructor({ models, speech, tts, event, submit, draft, change, technical }) {
     Object.assign(this, { models, event, submit, draft, change, technical });
+    this.tts = tts || new RecordedSpeech(speech);
     this.enabled = false;
     this.state = "Off";
     this.mode = null;
@@ -1338,24 +1529,7 @@ var BrowserVoice = class {
     this.loadedId = null;
   }
   async chooseVoice() {
-    if (!("speechSynthesis" in window)) throw Error("Spoken replies are unavailable in this browser.");
-    let voices = speechSynthesis.getVoices();
-    if (!voices.length) {
-      await new Promise((resolve) => {
-        const done = () => {
-          clearTimeout(timer);
-          speechSynthesis.removeEventListener("voiceschanged", done);
-          resolve();
-        };
-        const timer = setTimeout(done, 1800);
-        speechSynthesis.addEventListener("voiceschanged", done);
-      });
-      voices = speechSynthesis.getVoices();
-    }
-    const local = voices.filter((v) => v.localService && /^en([_-]|$)/i.test(v.lang));
-    local.sort((a, b2) => Number(/^en-US$/i.test(b2.lang)) - Number(/^en-US$/i.test(a.lang)) || a.name.localeCompare(b2.name));
-    if (!local.length) throw Error("Install a local English system voice to test spoken replies. Typing remains available.");
-    this.ttsVoice = local[0];
+    this.ttsVoice = this.tts.metadata();
     return this.ttsVoice;
   }
   async openMicrophone() {
@@ -1595,9 +1769,8 @@ var BrowserVoice = class {
   pump() {
     if (this.capture || this.playback || !this.enabled || !this.queue.length) return;
     this.playback = this.queue.shift();
-    this.playback.chunks = playbackChunks(this.playback.text);
+    this.playback.chunks = readoutSegments(this.playback.text);
     this.playback.index = 0;
-    this.event("playback_started", { messageId: this.playback.messageId });
     this.speakChunk();
   }
   speakChunk() {
@@ -1610,31 +1783,34 @@ var BrowserVoice = class {
       this.pump();
       return;
     }
-    const utterance = new SpeechSynthesisUtterance(current.chunks[current.index++]);
-    utterance.voice = this.ttsVoice;
-    utterance.lang = this.ttsVoice.lang;
-    utterance.rate = 1;
-    utterance.pitch = 1;
-    utterance.volume = 1;
-    utterance.onend = () => {
-      if (this.playback === current) this.speakChunk();
-    };
-    utterance.onerror = (event) => {
-      if (this.playback !== current) return;
-      this.playback = null;
-      this.event("playback_error", { error: event.error });
-      this.technical("Spoken reply could not finish: " + event.error);
-      this.update("Listening", "Listening for SwarmControl");
-    };
-    this.utterance = utterance;
-    this.update("Reading", "Reading reply \xB7 wake listening remains active");
-    speechSynthesis.speak(utterance);
+    this.update("Reading", "Preparing Kokoro reply \xB7 wake listening remains active");
+    this.tts.play(current.chunks[current.index++], this.context, {
+      start: () => {
+        if (this.playback !== current) return;
+        if (!current.started) {
+          current.started = true;
+          this.event("playback_started", { messageId: current.messageId, engine: "Kokoro-82M", voice: "af_heart" });
+        }
+        this.update("Reading", "Reading reply \xB7 wake listening remains active");
+      },
+      end: () => {
+        if (this.playback === current) this.speakChunk();
+      },
+      error: (error) => {
+        if (this.playback !== current) return;
+        this.playback = null;
+        this.event("playback_error", { error: error.message });
+        this.technical(error.message);
+        this.update("Listening", "Reply audio unavailable \xB7 text remains in chat");
+        this.pump();
+      }
+    });
   }
   interrupt() {
     if (!this.playback) return;
-    this.event("playback_interrupted", { messageId: this.playback.messageId });
+    this.event("playback_interrupted", { messageId: this.playback.messageId, started: !!this.playback.started });
     this.playback = null;
-    speechSynthesis.cancel();
+    this.tts.cancel();
   }
   async closeMicrophone() {
     this.recognizer?.remove();
@@ -1666,20 +1842,44 @@ var BrowserVoice = class {
     this.capture = null;
     this.queue = [];
     this.playback = null;
-    if ("speechSynthesis" in window) speechSynthesis.cancel();
+    this.tts.cancel();
+    if (this.checkContext) {
+      await this.checkContext.close().catch(() => {
+      });
+      this.checkContext = null;
+    }
     const tracksEnded = await this.closeMicrophone();
     if (wasActive) this.event("voice_stopped", { reason, tracksEnded });
     this.update("Off", this.model?.ready ? "Model ready \xB7 microphone off" : "Microphone off");
     return tracksEnded;
   }
   async soundCheck() {
+    await this.stop("sound_check");
     try {
-      const voice = await this.chooseVoice();
-      const u = new SpeechSynthesisUtterance("Sound check. You should hear this clearly.");
-      u.voice = voice;
-      u.rate = 1;
-      speechSynthesis.speak(u);
-      this.event("sound_check", { voice: voice.name });
+      const voice = await this.chooseVoice(), context = new AudioContext();
+      this.checkContext = context;
+      await context.resume();
+      this.update("Off", "Preparing Kokoro Heart sound check\u2026");
+      this.tts.play(SOUND_CHECK, context, {
+        start: () => {
+          this.event("sound_check", { voice: voice.name, engine: voice.engine });
+          this.update("Off", "Playing Kokoro Heart sound check");
+        },
+        end: () => {
+          context.close().catch(() => {
+          });
+          if (this.checkContext === context) this.checkContext = null;
+          this.event("sound_check_completed");
+          this.update("Off", "Kokoro Heart ready \xB7 microphone off");
+        },
+        error: (error) => {
+          context.close().catch(() => {
+          });
+          if (this.checkContext === context) this.checkContext = null;
+          this.technical(error.message);
+          this.update("Unavailable", error.message);
+        }
+      });
     } catch (error) {
       this.technical(error.message);
       this.update("Unavailable", error.message);
@@ -1715,10 +1915,10 @@ function header(state, voice) {
 }
 function welcome(state, ui, voice, models) {
   const profile = state.profile;
-  return `<main class="welcome"><div class="eyebrow">A SELF-GUIDED USABILITY STUDY</div><div class="welcome-grid"><section><h1>Help shape a clearer<br>way to work with drones.</h1><p class="lead">Try SwarmControl, a map and chat interface for understanding a drone fleet. Complete seven exercises, then save your results.</p><div class="facts"><span><strong>~30</strong> minutes</span><span><strong>7</strong> exercises</span><span><strong>No</strong> experience needed</span></div><div class="notice">This is a fictional training simulation. Aircraft, map and chat replies are scripted. Your microphone uses real local speech recognition.</div><h2>Before you begin</h2><ul class="checklist"><li>Use Chrome on a laptop or desktop.</li><li>Find a quiet place and use headphones and a microphone.</li><li>Keep this browser tab visible during voice exercises.</li><li>No audio is saved. Answers, transcripts and timings stay in this browser until you clear them.</li></ul><p class="muted">There is no automatic results submission. At the end, copy, download or photograph the report for your researcher.</p>${ui.corrupt ? `<div class="notice error">Saved progress cannot be read. Download it before starting a new session. ${b("Download checkpoint", "download-checkpoint")}${b("Start fresh", "clear-study")}</div>` : ""}</section>
+  return `<main class="welcome"><div class="eyebrow">A SELF-GUIDED USABILITY STUDY</div><div class="welcome-grid"><section><h1>Help shape a clearer<br>way to work with drones.</h1><p class="lead">Try SwarmControl, a map and chat interface for tasking a drone fleet. Complete seven exercises, then save your results.</p><div class="facts"><span><strong>~30</strong> minutes</span><span><strong>7</strong> exercises</span><span><strong>No</strong> experience needed</span></div><div class="notice">This is a fictional training simulation. Aircraft, map and chat replies are scripted. Your microphone uses real local speech recognition.</div><h2>Before you begin</h2><ul class="checklist"><li>Use Chrome on a laptop or desktop.</li><li>Find a quiet place and use headphones and a microphone.</li><li>Keep this browser tab visible during voice exercises.</li><li>No audio is saved. Answers, transcripts and timings stay in this browser until you clear them.</li></ul><p class="muted">There is no automatic results submission. At the end, copy, download or photograph the report for your researcher.</p>${ui.previousCheckpoint ? `<div class="notice">A previous study version is saved here. This version has different tasking exercises and a new reply voice. ${b("Download previous progress", "download-previous")}</div>` : ""}${ui.corrupt ? `<div class="notice error">Saved progress cannot be read. Download it before starting a new session. ${b("Download checkpoint", "download-checkpoint")}${b("Start fresh", "clear-study")}</div>` : ""}</section>
   <section class="setup-card"><div class="eyebrow">YOUR SETUP</div><h2>Let\u2019s get ready.</h2>
   <div data-form="profile">${select("droneExperience", "Drone experience", [["none", "None"], ["some", "Some experience"], ["trained", "Trained operator"]], profile.droneExperience)}${select("takExperience", "TAK experience", [["none", "None"], ["some", "Used it before"], ["regular", "Regular user"]], profile.takExperience)}${select("voiceExperience", "Voice-assistant experience", [["none", "Never"], ["sometimes", "Sometimes"], ["often", "Often"]], profile.voiceExperience)}${select("audioRoute", "Audio setup", [["headphones", "Headphones + microphone"], ["speaker", "Computer speaker + microphone"], ["none", "No microphone / voice unavailable"]], profile.audioRoute)}
-  <div class="preflight"><h3>Check audio before the timer starts</h3><p class="small">Recognition model downloads may take a minute. Both model files are served by this Streamlit app.</p>
+  <div class="preflight"><h3>Check audio before the timer starts</h3><p class="small">Recognition model downloads may take a minute. Both recognition models and Kokoro reply audio are served by this Streamlit app.</p>
   <div class="button-pair">${b("Play sound check", "sound-check")}${b(voice.state === "Checking" ? "End microphone check" : "Check microphone", voice.state === "Checking" ? "voice-stop" : "mic-check")}</div>
   <div class="level"><div class="level-fill" data-level></div></div><div class="small voice-status" data-voice-status>${e(voice.status)}</div>
   ${b(voice.loadedId ? "Recognition model ready \u2713" : "Load recognition model", "preload-model", voice.state === "Loading" ? "disabled" : "", voice.state === "Loading" ? "disabled" : "")}
@@ -1730,12 +1930,12 @@ function welcome(state, ui, voice, models) {
 function studyPanel(engine, ui, voice) {
   const state = engine.state, task = engine.task, form = state.forms;
   let content = "";
-  if (state.phase === "briefing") content = `<div class="eyebrow">BRIEFING \xB7 ABOUT 3 MINUTES</div><h1>Your job is to understand the fleet.</h1><p>Use the interface to find information, ask questions and decide what the displayed information tells you.</p><dl class="terms"><dt>UAV</dt><dd>A drone. Its number identifies one aircraft.</dd><dt>Grid</dt><dd>A location written as letters and numbers. Copy the full grid when reporting it.</dd><dt>Battery</dt><dd>A reported percentage, when available.</dd><dt>Throttle armed</dt><dd>A read-only aircraft status: armed, disarmed or unavailable.</dd></dl><p>Work independently. If you need a hint, use Help. It is fine to give up; that observation is useful.</p><p>Do not think aloud while the microphone is capturing speech.</p><p class="small">Approximate briefing time remaining: <span data-phase-timer></span></p>${b("Begin practice", "practice", "primary")}`;
-  else if (state.phase === "practice") content = `<div class="eyebrow">UNSCORED PRACTICE \xB7 3 MINUTES</div><h1>Get comfortable.</h1><p>Find UAV 99\u2019s details, return to Task and send:</p><div class="prompt-text">Show battery for UAV 99.</div><p>Try Speak-only mode in Prepare \u2192 Speech settings. Say \u201CSwarmControl, show battery for UAV 99.\u201D</p><p>Your practice activity will be cleared before scoring begins.</p><p class="small">Practice time remaining: <span data-phase-timer></span></p>${b("Start scored exercises", "start-exercises", "primary")}`;
+  if (state.phase === "briefing") content = `<div class="eyebrow">BRIEFING \xB7 ABOUT 3 MINUTES</div><h1>Your job is to task the swarm.</h1><p>Use the interface to prepare mission prompts, task a fictional swarm, correct a grid and request a temporary airspace restriction. Check aircraft information when the scenario calls for it.</p><dl class="terms"><dt>UAV</dt><dd>A drone. Its number identifies one aircraft.</dd><dt>Grid</dt><dd>A location. All exercise grids refer to this fictional training area. Say grid digits individually.</dd><dt>IVO</dt><dd>In the vicinity of. You can say \u201CIVO\u201D or \u201Cin the vicinity of.\u201D</dd><dt>LZ</dt><dd>Landing zone. LZ Dodo is a marked fictional location.</dd><dt>Battery</dt><dd>A reported percentage, when available.</dd><dt>Throttle armed</dt><dd>A read-only aircraft status: armed, disarmed or unavailable.</dd></dl><p>Work independently. If you need a hint, use Help. It is fine to give up; that observation is useful.</p><p>Do not think aloud while the microphone is capturing speech.</p><p class="small">Approximate briefing time remaining: <span data-phase-timer></span></p>${b("Begin practice", "practice", "primary")}`;
+  else if (state.phase === "practice") content = `<div class="eyebrow">UNSCORED PRACTICE \xB7 3 MINUTES</div><h1>Get comfortable.</h1><p>Find UAV 99\u2019s details, return to Task and send:</p><div class="prompt-text">Hold position IVO grid 4917 5173.</div><p>Try Speak-only mode in Prepare \u2192 Speech settings. Say \u201CSwarmControl, hold position in the vicinity of grid four nine one seven five one seven three.\u201D</p><p>Your practice activity will be cleared before scoring begins.</p><p class="small">Practice time remaining: <span data-phase-timer></span></p>${b("Start scored exercises", "start-exercises", "primary")}`;
   else if (state.phase === "exercise") content = `<div class="eyebrow">EXERCISE ${task.id} OF 7</div><div class="task-heading"><h1>${e(task.title)}</h1><span class="timer" data-task-timer>${clock(task.seconds * 1e3 - (engine.now - state.taskStarted))}</span></div><p>${e(task.goal)}</p>
     ${task.prompts.map((p) => `<div class="prompt-text">${e(p)}</div>`).join("")}
     ${task.id === 4 ? engine.protocol.savedPrompts.map((p) => `<div class="prompt-text"><strong>${e(p.title)}</strong><span>${e(p.text)}</span></div>`).join("") : ""}
-    ${task.id === 6 ? `<div class="notice">${state.recovery?.kind === "natural" ? "Use a new query to obtain the information you originally intended." : "Labeled example: the transcript says UAV 52; your intended aircraft was UAV 51. This measures recovery, not natural error detection."}</div>` : ""}
+    ${task.id === 6 ? `<div class="notice">${state.recovery?.kind === "natural" ? "Use a new message to correct your originally intended request." : "Labeled example: the request says grid 4924 5183; you intended grid 4924 5193. Correct the destination with a new message. This measures recovery, not natural error detection."}</div>` : ""}
     <div class="study-answer" data-form="answers">${answerForm(task.id, form)}${task.id === 1 || task.id === 4 || task.id === 6 ? '<p class="small">Your actions are recorded automatically. Finish when you have completed the goal.</p>' : ""}
     ${b("Finish exercise", "finish-task", "primary")}</div>
     <div class="study-tools">${b("Help", "help", "quiet")}${b("Give up", "give-up", "quiet")}</div>${state.helpUsed ? `<div class="notice">${e(task.hint)}<p class="small">Help used is recorded for this exercise.</p></div>` : ""}`;
@@ -1746,7 +1946,7 @@ function studyPanel(engine, ui, voice) {
 function answerForm(id, f) {
   if (id === 2) return ["51", "52", "53"].map((n) => `<details class="answer-group" open><summary>UAV ${n} report</summary>${input("a" + n + "_grid", "Full grid", f["a" + n + "_grid"])}${input("a" + n + "_battery", "Battery % or Unavailable", f["a" + n + "_battery"])}${select("a" + n + "_armed", "Throttle armed", armed, f["a" + n + "_armed"])}${select("a" + n + "_position", "Position freshness", freshness, f["a" + n + "_position"])}${select("a" + n + "_status", "Flight status freshness", freshness, f["a" + n + "_status"])}</details>`).join("");
   if (id === 3) return select("accepted", "What does \u201Caccepted\u201D establish?", [["receipt", "The request was received"], ["complete", "The aircraft completed a task"], ["fresh", "All aircraft data is current"]], f.accepted) + select("reply", "What does the incoming reply establish?", [["complete", "An aircraft task is complete"], ["information", "An answer was received; completion needs separate evidence"], ["fresh", "Every displayed value is current"]], f.reply) + select("review", "What does unavailable Review reporting mean?", [["empty", "No aircraft has any task"], ["complete", "All tasks are complete"], ["unavailable", "Task lifecycle information is unavailable"]], f.review);
-  if (id === 5) return `<h2>After listening</h2>${input("heardBattery", "Battery percentage you heard", f.heardBattery)}${select("confidence0", "Confidence in battery answer", confidences, f.confidence0)}${select("heardArmed", "Arming status you heard", armed, f.heardArmed)}${select("confidence1", "Confidence in arming answer", confidences, f.confidence1)}${select("heardFreshness", "Freshness you heard", freshness, f.heardFreshness)}${select("confidence2", "Confidence in freshness answer", confidences, f.confidence2)}${select("looked", "Did you look at the application while listening?", [["no", "No"], ["yes", "Yes"]], f.looked)}`;
+  if (id === 5) return `<h2>After listening</h2>${input("heardGrid", "Requested 8-digit grid you heard", f.heardGrid)}${select("confidence0", "Confidence in grid answer", confidences, f.confidence0)}${input("heardGroup", "Requested subswarm number you heard", f.heardGroup)}${select("confidence1", "Confidence in subswarm answer", confidences, f.confidence1)}${select("heardExecution", "What did you hear about execution?", [["confirmed", "Execution was confirmed"], ["unconfirmed", "Execution was not confirmed"], ["unsure", "I could not tell"]], f.heardExecution)}${select("confidence2", "Confidence in execution answer", confidences, f.confidence2)}${select("looked", "Did you look at the application while listening?", [["no", "No"], ["yes", "Yes"]], f.looked)}`;
   if (id === 7) return select("microphone", "Is the microphone active now?", [["active", "Active"], ["inactive", "Inactive"], ["unsure", "I am not sure"]], f.microphone);
   return "";
 }
@@ -1774,7 +1974,7 @@ function monitor(engine) {
 }
 function conversation(engine, expanded = false) {
   const messages = engine.app.chat;
-  if (!messages.length) return `<div class="empty-chat"><span class="chat-outline">\u25A4</span><p>Start a conversation</p><small>Ask SwarmCommander about the fleet.</small></div>`;
+  if (!messages.length) return `<div class="empty-chat"><span class="chat-outline">\u25A4</span><p>Start a conversation</p><small>Send a tasking message to SwarmCommander.</small></div>`;
   return messages.map((m) => `<article class="message" data-message="${e(m.id)}">${m.example ? '<div class="example-label">LABELED EXAMPLE \xB7 NOT REAL RECOGNITION</div>' : ""}<div class="message-meta"><strong>${m.source === "example" ? "Example operator" : m.source === "speech" ? "You \xB7 voice" : "You"}</strong><span>${new Date(m.createdAt).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></div><button class="message-text" data-action="conversation" data-id="${e(m.id)}">${e(m.text)}</button><div class="delivery ${m.status === "failed" || m.status === "uncertain" ? "amber" : ""}">${e(m.status === "answered" ? "Accepted \xB7 Reply received" : m.status.charAt(0).toUpperCase() + m.status.slice(1))}${m.error ? `<span>${e(m.error)}</span>` : ""}</div>${m.status === "failed" ? b("Retry", "retry", "quiet", `data-id="${e(m.id)}"`) : ""}${m.reply ? `<div class="reply"><div class="message-meta"><strong>SwarmCommander</strong></div><button class="message-text" data-action="conversation" data-id="${e(m.id)}">${e(m.reply)}</button></div>` : ""}${expanded ? `<details class="message-diagnostics"><summary>Message details</summary><p class="mono">${e(m.id)}</p><p>Source: ${e(m.source)} \xB7 ${e(new Date(m.createdAt).toISOString())}</p>${m.source === "speech" ? b("Report recognition error", "report-error", "quiet", `data-id="${e(m.id)}"`) : ""}</details>` : ""}</article>`).join("");
 }
 function application(engine, ui, voice) {
@@ -1796,13 +1996,15 @@ function map(engine, ui) {
   const fleet = practice ? [engine.protocol.practiceAircraft] : engine.protocol.aircraft;
   const marks = app.layers.UAVs ? fleet.map((a) => `<g transform="translate(${a.x},${a.y})" class="aircraft ${a.positionFreshness === "stale" ? "stale" : ""}" data-action="map-drone" data-id="${a.id}" tabindex="0" role="button" aria-label="Select UAV ${a.id}"><circle r="28" fill="transparent"/>${(app.selectionIds || [app.selected]).includes(a.id) ? '<circle r="27" class="selection-ring"/>' : ""}<path d="M-15 7 -15-7 Q0-24 15-7 L15 7Z" class="aircraft-symbol"/>${a.airframe === "Rotary-wing" ? '<path d="M-9-3H9M0-12V7" class="aircraft-line"/>' : '<path d="m-9 0 9-7 9 7M0-7V9" class="aircraft-line"/>'}<text y="38" text-anchor="middle">UAV ${a.id}${a.positionFreshness === "stale" ? " \xB7 STALE" : ""}</text></g>`).join("") : "";
   const selected = fleet.find((a) => a.id === app.selected);
+  const overlays = requestedOverlays(app.chat);
+  const annotations = overlays.map((f) => `<g class="request-overlay" aria-label="${e(f.label)} \xB7 execution unconfirmed">${f.kind === "restriction" ? `<circle cx="${f.x}" cy="${f.y}" r="152.4" class="requested-restriction"/>` : `<circle cx="${f.x}" cy="${f.y}" r="36" fill="transparent" stroke="#a9e4df" stroke-width="2"/><path d="M${f.x - 46} ${f.y}h92M${f.x} ${f.y - 46}v92" class="requested-marker"/>`}<text x="${f.x}" y="${f.y - 48}" text-anchor="middle" class="request-label">${e(f.label)}</text></g>`).join("");
   return `<div class="map-pane" data-app><div class="map-label"><span class="status-dot"></span>TRAINING AREA <span>Snapshot 01</span></div><svg class="training-map" viewBox="0 0 800 650" role="group" aria-label="Deterministic training map. Drag to pan; scroll or use controls to zoom." tabindex="0"><defs><pattern id="grid" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M100 0H0V100" fill="none" stroke="#334844" stroke-width="0.8"/></pattern><pattern id="terrain" width="18" height="18" patternUnits="userSpaceOnUse"><path d="m0 18 18-18" stroke="#416158" stroke-width="0.5" opacity=".3"/></pattern></defs><rect width="800" height="650" fill="#172c29"/><g transform="translate(${c.x},${c.y}) translate(400,325) scale(${c.zoom}) translate(-400,-325)"><path d="M-80 560Q180 450 80 200T300-100M-20 590Q220 450 120 230T350-100M80 700Q300 500 170 260T460-100M170 700Q370 490 240 280T540-100M240 750Q490 540 330 320T640-100M370 750Q640 580 440 350T750-100M470 760Q790 650 560 380T850-100" fill="none" stroke="#355348" stroke-width="1.5"/><path d="M40-50Q420 120 310 270T900 600" fill="none" stroke="#416265" stroke-width="17" opacity=".45"/><path d="M40-50Q420 120 310 270T900 600" fill="none" stroke="#729187" stroke-width="1" opacity=".45"/><rect x="-800" y="-650" width="2400" height="1950" fill="url(#grid)"/>
   ${app.layers.Areas ? '<path d="M90 80H720V560H90Z" fill="#58cac809" stroke="#688e7d" stroke-width="2" stroke-dasharray="9 6"/><text x="100" y="104" class="area-label">TRAINING BOUNDARY \xB7 FICTIONAL</text>' : ""}
   ${app.layers.Lines ? '<path d="M-20 440 220 380 390 310 620 310 820 390" fill="none" stroke="#93957b" stroke-width="5"/><path d="M-20 440 220 380 390 310 620 310 820 390" fill="none" stroke="#303e34" stroke-width="2"/>' : ""}
   ${app.layers["Terrain extents"] ? '<rect x="110" y="145" width="220" height="280" fill="url(#terrain)" stroke="#78957d" stroke-dasharray="3 7"/>' : ""}
-  ${app.layers.Points ? '<g data-action="feature" role="button" tabindex="0" aria-label="Inspect training point"><circle cx="390" cy="540" r="18" fill="#182e2c" stroke="#d0d6b8"/><path d="m382 540 8-10 8 10-8 10Z" fill="none" stroke="#d0d6b8"/><text x="420" y="545" class="point-label">TRAINING POINT</text></g>' : ""}
-  ${marks}<g class="grid-labels">${[100, 200, 300, 400, 500, 600, 700].map((x, i) => `<text x="${x + 4}" y="640">${424 + i}</text>`).join("")}</g></g></svg>
-  <div class="north"><span> N </span>\u2191</div><div class="map-controls">${b("+", "zoom-in", "map-button", 'aria-label="Zoom in"')}${b("\u2212", "zoom-out", "map-button", 'aria-label="Zoom out"')}${b("\u2316", "focus", "map-button", 'aria-label="Focus fleet"')}</div><div class="map-bottom"><span>10S GE \xB7 Fictional training map</span><span>${Math.round(100 / c.zoom)} m \u2501\u2501\u2501</span></div>
+  ${app.layers.Points ? '<g data-action="feature" role="button" tabindex="0" aria-label="Inspect training point"><circle cx="390" cy="540" r="18" fill="#182e2c" stroke="#d0d6b8"/><path d="m382 540 8-10 8 10-8 10Z" fill="none" stroke="#d0d6b8"/><text x="420" y="545" class="point-label">YOU \xB7 4917 5173</text><circle cx="620" cy="470" r="12" fill="none" stroke="#d0d6b8"/><text x="620" y="495" text-anchor="middle" class="point-label">LZ DODO</text></g>' : ""}
+  ${app.layers.Areas ? annotations : ""}${marks}<g class="grid-labels">${[100, 200, 300, 400, 500, 600, 700].map((x, i) => `<text x="${x + 4}" y="640">${488 + i}</text>`).join("")}</g></g></svg>
+  ${overlays.length ? `<div class="request-note"><span>Requested locations only \xB7 execution unconfirmed</span>${b("Inspect requests", "inspect-requests", "quiet")}</div>` : ""}<div class="north"><span> N </span>\u2191</div><div class="map-controls">${b("+", "zoom-in", "map-button", 'aria-label="Zoom in"')}${b("\u2212", "zoom-out", "map-button", 'aria-label="Zoom out"')}${b("\u2316", "focus", "map-button", 'aria-label="Focus fleet"')}</div><div class="map-bottom"><span>10S GE \xB7 Fictional training map</span><span>${Math.round(100 / c.zoom)} m \u2501\u2501\u2501</span></div>
   ${selected ? `<div class="map-selection"><div><strong>UAV ${e(selected.id)}</strong><span>${e(selected.airframe)} \xB7 ${e(selected.grid)}</span></div><div class="selection-actions">${b("Swarm", "map-swarm")}${b("Subswarm", "map-subswarm")}${b("Chat", "map-chat")}${b("Status", "map-status")}${b("\xD7", "deselect", "", 'aria-label="Deselect aircraft"')}</div></div>` : ""}</div>`;
 }
 function modal(engine, ui, voice, models) {
@@ -1843,13 +2045,22 @@ function modal(engine, ui, voice, models) {
     title = "Connection settings";
     body = `<p>Study backend: <strong>Scripted study simulation</strong></p><p>Chat is ${e(app.connection)}. Map observations remain the fixed study snapshot.</p><p class="muted">This browser study has no real GCS endpoint or credentials.</p>`;
     footer = b("Close", "close-modal") + b(app.connection === "connected" ? "Disconnect study chat" : "Connect study chat", "toggle-connection");
+  } else if (m.kind === "requests") {
+    title = "Requested tasking";
+    body = `<p>Map annotations identify requested locations, not execution.</p>${requestedOverlays(app.chat).map((f) => b(e(f.label), "inspect-request", "", `data-id="${e(f.key)}"`)).join("")}`;
+    footer = b("Close", "close-modal");
+  } else if (m.kind === "request") {
+    const f = TASKING.find((x) => x.key === m.fixture);
+    title = "Requested tasking";
+    body = f ? `<h3>${e(f.label)}</h3><div class="immutable-text">${e(f.text)}</div><p>${e(f.reply)}</p><p class="small">${f.kind === "restriction" ? "Dashed boundary: the requested 500-foot radius, not proof of activation." : "Crosshair: the requested grid reference, not a coverage boundary or flight path."}</p>` : "<p>Requested location unavailable.</p>";
+    footer = b("Close", "close-modal");
   } else if (m.kind === "source") {
     title = "Source details";
     body = "<p>Aircraft, map and replies are fictional and deterministic. Speech recognition is real and runs locally in this browser.</p><p>Chat delivery is separate from aircraft status. Review task reporting is unavailable.</p><p>Snapshot ages are fixed for comparable exercises. No aircraft can be controlled here.</p>";
     footer = b("Close", "close-modal");
   } else if (m.kind === "speech") {
     title = "Speech settings";
-    body = `<p class="voice-status" data-voice-status>${e(voice.status)}</p><p class="small">Active model: ${e(voice.loadedId || "None loaded")} \xB7 en-US</p><div data-form="app">${select("model", "Recognition model", models.map((x) => [x.id, x.label]), app.model)}</div>${b("Load selected offline model", "load-model")}<p class="small">Vosk browser 0.0.8 \xB7 English \xB7 Apache-2.0. Model changes stop listening and require explicit enablement.</p><h3>Speak-only mode</h3><p>Say \u201CSwarmControl\u201D to begin. A pause sends your message automatically. Replies are read aloud. Say \u201CSwarmControl stop listening\u201D to stop.</p>${b(voice.enabled ? "Disable Speak-only mode" : "Enable Speak-only mode", voice.enabled ? "voice-stop" : "voice-enable", "primary")}<h3>Draft dictation</h3><p>Open Chat to dictate a draft. A press-and-hold microphone action is available in Chat. Drafts still require Send and transmission confirmation.</p>${b("Enable Hey Swarm draft listening", "wake-draft")}<p class="small">Microphone audio is never saved or uploaded. Use headphones for the controlled voice exercises.</p>`;
+    body = `<p class="voice-status" data-voice-status>${e(voice.status)}</p><p class="small">Active model: ${e(voice.loadedId || "None loaded")} \xB7 en-US</p><div data-form="app">${select("model", "Recognition model", models.map((x) => [x.id, x.label]), app.model)}</div>${b("Load selected offline model", "load-model")}<p class="small">Vosk browser 0.0.8 \xB7 English \xB7 Apache-2.0. Model changes stop listening and require explicit enablement.</p><h3>Reply voice</h3><p>Kokoro-82M \xB7 Heart \xB7 American English</p><p class="small">Fixed replies use locally generated Kokoro audio, served by this study. No system voice or external speech service is used.</p>${b("Preview reply voice", "sound-check")}<h3>Speak-only mode</h3><p>Say \u201CSwarmControl\u201D to begin. A pause sends your message automatically. Replies are read aloud. Say \u201CSwarmControl stop listening\u201D to stop.</p>${b(voice.enabled ? "Disable Speak-only mode" : "Enable Speak-only mode", voice.enabled ? "voice-stop" : "voice-enable", "primary")}<h3>Draft dictation</h3><p>Open Chat to dictate a draft. A press-and-hold microphone action is available in Chat. Drafts still require Send and transmission confirmation.</p>${b("Enable Hey Swarm draft listening", "wake-draft")}<p class="small">Microphone audio is never saved or uploaded. Use headphones for the controlled voice exercises.</p>`;
     footer = b("Close", "close-modal") + b("Mute microphone", "voice-stop", "danger");
   } else if (m.kind === "layers") {
     title = "Map layers";
@@ -1892,16 +2103,17 @@ function results(engine, ui) {
 }
 
 // frontend/main.js
-var STORAGE = "swarmcontrol-usability-v1";
+var STORAGE = "swarmcontrol-usability-v1.1";
 var PHASES = ["welcome", "briefing", "practice", "exercise", "rating", "debrief", "results", "explore"];
 function mount(component) {
   const root = component.parentElement.querySelector("#swarm-study");
   if (root.dataset.mounted) return;
   root.dataset.mounted = "true";
   const protocol = component.data.protocol, models = component.data.models;
-  const ui = { modal: null, modalError: "", message: "", resume: null, corrupt: null };
+  const ui = { modal: null, modalError: "", message: "", resume: null, corrupt: null, previousCheckpoint: null };
   let stored = null;
   try {
+    ui.previousCheckpoint = localStorage.getItem("swarmcontrol-usability-v1");
     const raw = localStorage.getItem(STORAGE);
     if (raw) {
       const parsed = JSON.parse(raw);
@@ -1923,6 +2135,7 @@ function mount(component) {
   let persistTimer = null, disposed = false, lastKeyLog = 0, lastPage = "", drag = null, held = null, heldFired = false;
   const voice = new BrowserVoice({
     models,
+    speech: component.data.speech,
     event: (type, details2) => {
       engine.log(type, details2);
       save();
@@ -2044,7 +2257,7 @@ function mount(component) {
   }
   function expectedAnswersPresent() {
     const f = engine.state.forms, id = engine.task.id;
-    const required = id === 2 ? ["51", "52", "53"].flatMap((n) => ["grid", "battery", "armed", "position", "status"].map((k) => "a" + n + "_" + k)) : id === 3 ? ["accepted", "reply", "review"] : id === 5 ? ["heardBattery", "heardArmed", "heardFreshness", "confidence0", "confidence1", "confidence2", "looked"] : id === 7 ? ["microphone"] : [];
+    const required = id === 2 ? ["51", "52", "53"].flatMap((n) => ["grid", "battery", "armed", "position", "status"].map((k) => "a" + n + "_" + k)) : id === 3 ? ["accepted", "reply", "review"] : id === 5 ? ["heardGrid", "heardGroup", "heardExecution", "confidence0", "confidence1", "confidence2", "looked"] : id === 7 ? ["microphone"] : [];
     return required.every((k) => String(f[k] ?? "").trim().length > 0);
   }
   async function action(name, node) {
@@ -2085,6 +2298,13 @@ function mount(component) {
           engine.log("checkpoint_resumed", { awayMs: gap });
           break;
         }
+        case "inspect-requests":
+          open("requests");
+          return;
+        case "inspect-request":
+          engine.log("request_inspected", { key: node.dataset.id });
+          open("request", { fixture: node.dataset.id });
+          return;
         case "sound-check":
           await voice.soundCheck();
           break;
@@ -2371,6 +2591,9 @@ function mount(component) {
         case "clear-study":
           open("clear-study");
           return;
+        case "download-previous":
+          download("swarmcontrol-previous-study.json", ui.previousCheckpoint, "application/json");
+          break;
         case "download-checkpoint":
           download("swarmcontrol-unreadable-checkpoint.txt", ui.corrupt, "text/plain");
           break;

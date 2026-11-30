@@ -14,7 +14,7 @@
     {
       "path": "README.md",
       "bytes": 11849,
-      "sha256": "17cc25e41e14e45719121fe47d01c0b3f7b0c21a78dc56bf975cd4fc1c03727d"
+      "sha256": "3502dfb943b88c0b8a6f10b9c7e74f8f7c7052f14896006dccc13f6bde34c3dd"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -23,8 +23,8 @@
     },
     {
       "path": "VERIFICATION.md",
-      "bytes": 5827,
-      "sha256": "06152920eaad6b84dd0e454f248308a4b8cdaf45309706da25459a49c33ec238"
+      "bytes": 6336,
+      "sha256": "4bae9b542de575b071538eb99107746c8ea85b6f99673bf52d024de96617b0ac"
     },
     {
       "path": "frontend/core.js",

@@ -25,6 +25,13 @@ Pilot implementation; these are developer checks, not participant evidence.
   separate Inspect requests control was added and verified without changing
   aircraft selection targets.
 - Real Streamlit AppTest startup passed for version 1.1.
+- Published commit 264499e and verified the public setup without sign-in, Kokoro
+  sound-check playback through completion, the revised sweep prompt, immutable
+  typed transmission, correlated reply and requested-grid annotation.
+- Ten simultaneous anonymous hosted startup sessions passed for version 1.1,
+  taking 3.85–4.63 seconds each and delivering about 5.99 MB per session. This is
+  bounded server startup evidence, not human speech load, sustained capacity or
+  perceived voice-quality acceptance.
 - Four Python reconstruction/export tests pass. Production dependency audit
   reports zero known vulnerabilities.
 - Existing version 1.0 checkpoints are preserved for explicit download; version

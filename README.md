@@ -55,7 +55,7 @@ Android sources, research data and local credentials from the deployment.
 
 The first-round goal is 100 participants over time and 10 simultaneous sessions.
 Ten simultaneous anonymous hosted startup sessions passed on 2026-11-29, taking
-about 4.65–5.87 seconds each. This bounded server check does not establish sustained
+about 3.85–4.63 seconds each. This bounded server check does not establish sustained
 free-host capacity, cold-start time or simultaneous client speech performance.
 
 ## Experiment

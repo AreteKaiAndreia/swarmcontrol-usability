@@ -39,3 +39,17 @@ Pilot implementation; these are developer checks, not participant evidence.
 
 No Android package, device setting, simulator source, signing file, operational
 recording or pre-existing saved library changed for this browser implementation.
+
+## Deployment checkpoint
+
+The source-only repository is https://github.com/AreteKaiAndreia/swarmcontrol-usability
+(branch main). It remains private. The existing Streamlit account is signed in,
+but its deployment form cannot read this private repository. Automatic approval
+review rejected a change to public visibility because a public app does not itself
+authorize public source. Explicit owner approval is pending; no public deployment
+is claimed and the visibility change was not retried.
+
+Chrome separately loaded Small 0.15 and displayed the working practice/exploration
+interface with a correlated scripted battery answer. A completed synthetic report
+survived reload. The interface preview is kept locally as a QA artifact, not
+participant evidence.

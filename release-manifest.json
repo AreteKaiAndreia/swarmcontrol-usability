@@ -13,8 +13,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 11849,
-      "sha256": "3502dfb943b88c0b8a6f10b9c7e74f8f7c7052f14896006dccc13f6bde34c3dd"
+      "bytes": 12136,
+      "sha256": "03c84a9ee7e6fef0751ae1845062d1fff9c861dd7be09d629d6dbbbd9b8738b2"
     },
     {
       "path": "THIRD_PARTY.md",
@@ -48,13 +48,13 @@
     },
     {
       "path": "frontend/study.bundle.js",
-      "bytes": 5924542,
-      "sha256": "89acd566314a0eea008d5d6f02dd8580e7c32b680811af089c0183a7520f0864"
+      "bytes": 5925351,
+      "sha256": "77f2bcee06b4e52299cdca5504e6f09293999c6c8a4c08daa9fdf48b9851b26a"
     },
     {
       "path": "frontend/study.css",
-      "bytes": 21509,
-      "sha256": "a8098182cccb61f9d4e9f09edc5e3070de17595cdc0fffeb007ac9399f6146cc"
+      "bytes": 22361,
+      "sha256": "6a0526bb227ddbd7e6ecc633e4e3250ea615619f89847580170981338197a0f1"
     },
     {
       "path": "frontend/tasking.js",
@@ -63,8 +63,8 @@
     },
     {
       "path": "frontend/ui.js",
-      "bytes": 37021,
-      "sha256": "c185deb9c4b4ca3728240a631c2d4442f2334207f4872830574ffb7965907cce"
+      "bytes": 37818,
+      "sha256": "0d8dba106f693745f2fc4641a86b0e4bf59c728ce54d0ff3910116629b43ef35"
     },
     {
       "path": "frontend/voice.js",

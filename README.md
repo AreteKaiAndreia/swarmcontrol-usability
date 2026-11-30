@@ -60,6 +60,11 @@ free-host capacity, cold-start time or simultaneous client speech performance.
 
 ## Experiment
 
+Setup begins with a prominent full-width “We’re testing the software. Not you.”
+message before the participant form. The briefing repeats that capabilities are
+not being assessed and there are no pass/fail grades. Confusion and difficulty
+are evidence for improving the software.
+
 General participants use desktop/laptop Chrome, headphones, microphone and a quiet
 room. Setup and model downloads are outside the timer. Allow briefing 3 minutes,
 unscored practice 3, exercises 19 and debrief 5.

@@ -23,3 +23,14 @@ h1,h2,h3,p{margin:0 0 16px}h1,h2,h3,.btn,.brand,.workspace-tabs{font-family:Chak
 .request-label{fill:#e8eddc;paint-order:stroke;stroke:#132622;stroke-width:4px;font:14px Saira,sans-serif}
 
 .request-note{display:flex;align-items:center;justify-content:space-between;gap:12px;pointer-events:auto}.request-note .btn{flex:none}
+
+/* BROWSER-004: show the software-assessment purpose before participant setup. */
+.study-purpose{margin:0 0 38px;padding:28px 32px;border:1px solid #88d6d7;border-left:6px solid #88d6d7;border-radius:10px;background:#1b3038;color:#edf7fa}
+.study-purpose .eyebrow{margin-bottom:12px;font-weight:600}
+.welcome .study-purpose h1{font-size:clamp(30px,3.6vw,48px);line-height:1.18;margin:0 0 18px;letter-spacing:-.6px}
+.study-purpose h1 span{color:#9de8e9;white-space:nowrap}
+.study-purpose p{max-width:1000px;font-size:18px;line-height:1.6;margin:0 0 10px}
+.study-purpose p:last-child{margin:0}
+.welcome .intro-heading{font-size:34px;line-height:1.2;margin-bottom:22px}
+.purpose-reminder p{margin-top:8px}
+@media(max-width:620px){.study-purpose{padding:22px 20px;margin-bottom:30px}.study-purpose p{font-size:16px}.welcome .intro-heading{font-size:28px}}
